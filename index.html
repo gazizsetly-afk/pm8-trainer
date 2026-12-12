@@ -249,7 +249,7 @@ try{S=JSON.parse(LS.get('foxy_state'))}catch(e){}
 if(!S||!S.products)S=seed();mig(S);if(catDirty)LS.set('foxy_state',JSON.stringify(S));
 const P=id=>S.products.find(p=>p.id===id);
 function save(){
-  if(S.history.length>400)S.history=S.history.slice(-400);
+  if(S.history.length>300)S.history=S.history.slice(-300);
   LS.set('foxy_state',JSON.stringify(S));
   if(db){clearTimeout(saveT);saveT=setTimeout(()=>{db.doc('app/state').set(S).catch(()=>toast('Не сохранилось в облако, проверьте интернет'))},300)}
 }
@@ -637,10 +637,22 @@ document.getElementById('ph').addEventListener('change',onPhoto);
 document.getElementById('phg').addEventListener('change',onPhoto);
 render();
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+const FBC={apiKey:"AIzaSyAGRBpNv5XTEEjRJlH-U7LF2y5JekTbvP0",authDomain:"foxidrinks-11d38.firebaseapp.com",projectId:"foxidrinks-11d38",storageBucket:"foxidrinks-11d38.firebasestorage.app",messagingSenderId:"229838717100",appId:"1:229838717100:web:549f76f0731da0f1ad1f09"};
+const ldS=src=>new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+async function fbInit(){
+  if(!/github\.io$/.test(location.hostname))return null;
+  const V='https://www.gstatic.com/firebasejs/10.12.2/';
+  await ldS(V+'firebase-app-compat.js');await ldS(V+'firebase-auth-compat.js');await ldS(V+'firebase-firestore-compat.js');
+  const fb=window.firebase;fb.initializeApp(FBC);
+  const fs=fb.firestore();try{await fs.enablePersistence({synchronizeTabs:true})}catch(e){}
+  await fb.auth().signInAnonymously();
+  return {doc:p=>{const r=fs.doc(p);return {get:()=>r.get(),set:o=>r.set(JSON.parse(JSON.stringify(o))),onSnapshot:cb=>r.onSnapshot(cb)}}};
+}
 (async()=>{
-  const cl=window.claude;if(!cl||!cl.use)return;
-  dlPr=cl.use('downloads').catch(()=>null);samplePr=cl.use('sample').then(s=>{sample=s;return s}).catch(()=>null);
-  const d=await cl.use('db').catch(()=>null);if(!d)return;
+  const cl=window.claude;let d=null;
+  if(cl&&cl.use){dlPr=cl.use('downloads').catch(()=>null);samplePr=cl.use('sample').then(s=>{sample=s;return s}).catch(()=>null);d=await cl.use('db').catch(()=>null)}
+  else d=await fbInit().catch(()=>null);
+  if(!d)return;
   const ref=d.doc('app/state');
   let done=false;const tm=setTimeout(()=>{done=true},10000);
   try{
