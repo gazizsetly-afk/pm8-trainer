@@ -4,3 +4,12 @@
 
 Открыть: https://gazizsetly-afk.github.io/pm8-trainer/
 
+
+## Очередь заказов
+
+Экран над кассой: какие чеки готовятся (по очереди) и какие уже готовы.
+
+- Касса: https://gazizsetly-afk.github.io/pm8-trainer/ochered.html#kassa — пробить чек, нажать «Готово», потом «Выдан».
+- Экран для клиентов: https://gazizsetly-afk.github.io/pm8-trainer/ochered.html#ekran — открыть на телевизоре или мониторе и нажать «Включить экран».
+
+Данные общие через ту же базу Firebase, поэтому касса и экран могут быть на разных устройствах.
