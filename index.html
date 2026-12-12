@@ -52,7 +52,7 @@ button.cell:active,.cell .hit:active{background:var(--fill)}
 .sico{width:30px;height:30px;border-radius:7px;background:var(--or);display:flex;align-items:center;justify-content:center;flex:none}
 .srch{display:flex;align-items:center;gap:6px;background:var(--fill);border-radius:10px;padding:0 10px;height:38px}
 .srch input{border:0;background:none;outline:0;flex:1;font-size:17px;height:100%}
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:4;background:light-dark(rgba(249,249,249,.92),rgba(22,22,22,.92));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:.5px solid var(--sep);padding-bottom:env(safe-area-inset-bottom)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:4;background:light-dark(#FBFBFB,#161616);border-top:.5px solid var(--sep);padding-bottom:env(safe-area-inset-bottom)}
 .nav .tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:720px;margin:0 auto}
 .nav .tabs button{border:0;background:none;color:var(--mute);min-height:54px;font-size:11px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding-top:4px}
 .nav .tabs button.on{color:var(--or)}
@@ -143,7 +143,7 @@ details summary{list-style:none;cursor:pointer}
 :root{--or:#F07A1A;--or2:light-dark(#B9520A,#FFAA66);--mus:#F2A71B;--blue:#2E8FD6;--pink:#F8BBD3;--bg:light-dark(#FFF7EF,#120c08);--cell:light-dark(#FFFFFF,#22170f);--fill:light-dark(#FBEDE1,#33241a);--ink:light-dark(#2B1A10,#FBEFE6);--mute:light-dark(#7A5C49,#C7A993)}
 body{background:var(--bg)}
 .bub{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.bub i{position:absolute;bottom:-60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7),rgba(240,122,26,.18) 60%);animation:up linear infinite;opacity:.55}
+.bub i{will-change:transform;position:absolute;bottom:-60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7),rgba(240,122,26,.18) 60%);animation:up linear infinite;opacity:.55}
 .bub i:nth-child(3n){background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7),rgba(248,187,211,.35) 60%)}
 .bub i:nth-child(4n){background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.6),rgba(90,50,30,.22) 60%)}
 @keyframes up{to{transform:translateY(-115vh) translateX(30px)}}
@@ -156,8 +156,7 @@ body{background:var(--bg)}
 .hd .out,.hd .tlink{color:#fff;background:rgba(255,255,255,.2);border-radius:999px;padding:0 14px;min-height:36px;font-size:15px;font-weight:600;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .mascot{position:absolute;right:16px;bottom:12px;width:78px;height:78px;border-radius:50%;border:3px solid #fff;object-fit:cover;z-index:2;box-shadow:0 8px 20px rgba(100,40,0,.3);animation:float 3.2s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-7px) rotate(-3deg)}}
-.mn.anim>*{animation:fu .45s cubic-bezier(.2,.8,.2,1) both}
-.mn.anim>*:nth-child(2){animation-delay:.06s}.mn.anim>*:nth-child(3){animation-delay:.12s}.mn.anim>*:nth-child(4){animation-delay:.18s}.mn.anim>*:nth-child(5){animation-delay:.24s}.mn.anim>*:nth-child(n+6){animation-delay:.3s}
+
 @keyframes fu{from{opacity:0;transform:translateY(14px)}}
 .grp,.wg div,.card,.note{border-radius:18px;box-shadow:0 2px 10px rgba(120,60,20,.06)}
 .wg div{position:relative;overflow:hidden}
@@ -165,6 +164,15 @@ body{background:var(--bg)}
 .flash{animation:fl 2.4s ease-out}
 @keyframes fl{0%,30%{background:#FFE3B8}100%{background:var(--cell)}}
 .upd{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:8;border:0;border-radius:999px;background:var(--ink);color:var(--bg);padding:12px 18px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.mn.enter{animation:vin .26s cubic-bezier(.2,.8,.2,1)}
+.mn.enter-r{animation:vr .28s cubic-bezier(.2,.8,.2,1)}
+.mn.enter-l{animation:vl .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}}
+@keyframes vr{from{opacity:0;transform:translateX(28px)}}
+@keyframes vl{from{opacity:0;transform:translateX(-28px)}}
+.mn{will-change:transform,opacity}
+.ov.still,.ov.still .sh{animation:none}
+.cell{content-visibility:auto;contain-intrinsic-size:auto 64px}
 .bell{position:relative;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex:none}
 .bn{position:absolute;top:-4px;right:-4px;background:#E5484D;color:#fff;font-size:11px;font-weight:700;border-radius:999px;min-width:18px;height:18px;padding:0 5px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;animation:pop .5s}
 .wg b,.wg small{position:relative;z-index:1}
@@ -302,8 +310,9 @@ const CHEV='<svg class="chev" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.
 const MAG='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="color:var(--mute);flex:none" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
 const SI=(path,bg)=>`<span class="sico" style="${bg?'background:'+bg:''}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg></span>`;
 const P_GAL='<path d="M4 5h16v14H4z"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/>',P_CAM='<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',P_PLUS='<path d="M12 5v14M5 12h14"/>',P_BOX='<path d="M3 9l9-5 9 5v11H3z"/><path d="M8 20v-6h8v6"/>',P_DOC='<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6M9 16h6"/>';
+let shellKey='',lastTabIdx=0;
 function render(){
-  if(!me){app.innerHTML=loginView();return}
+  if(!me){shellKey='';app.innerHTML=loginView();return}
   const dir=me.role==='dir';
   const tabs=dir?[['stock','Склад','box'],['take','Расход','take'],['hist','История','clock'],['staff','Люди','ppl'],['me','Профиль','user']]:[['stock','Склад','box'],['take','Расход','take'],['hist','История','clock']];
   const titles={take:tmode==='in'?'Приход':'Расход',stock:'Склад',hist:'История',prod:'Товары',staff:'Работники',me:'Профиль',order:'Заявка'};
@@ -315,14 +324,26 @@ function render(){
   const bell=dir?`<button class="bell" data-a="alerts" aria-label="Уведомления${unread?': '+unread+' новых':''}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>${unread?`<span class="bn">${unread}</span>`:''}</button>`:'';
   let left=`<small>${dt}</small>`,right=`<span style="display:flex;gap:8px;align-items:center">${bell}<button class="out" data-a="logout">Выйти</button></span>`;
   if(view==='order')left=`<button class="tlink" data-a="nav" data-id="stock" style="padding-left:0">‹ Склад</button>`;
-  if(view==='prod')right=pmode?`<button class="tlink" data-a="pmode" style="font-weight:600">Готово</button>`:`<button class="tlink" data-a="pmode">Выбрать</button>`;
   const n=Object.keys(cart).length;
-  const vk=view+tmode,anim=vk!==lastVK;lastVK=vk;
-  app.innerHTML=`<div class="shell"><nav class="nav"><div class="brand"><span class="lg"><img src="img/fox.jpg" alt=""></span><span><b>FOX<span>idrinks</span></b><small>склад</small></span></div><div class="tabs">${tabs.map(t=>`<button class="${view===t[0]||(view==='order'&&t[0]==='stock')?'on':''}" data-a="nav" data-id="${t[0]}">${ICON[t[2]]}<span>${t[1]}</span></button>`).join('')}</div><div class="who"><span class="av">${esc(me.name[0])}</span><span><b style="font-weight:600">${esc(me.name)}</b><small>${dir?'директор':'работник'}</small></span></div></nav>
-  <div class="body"><header class="hd"><div class="top">${left}${right}</div><h1>${titles[view]}</h1><img class="mascot" src="img/fox.jpg" alt=""></header>
-  <main class="mn${anim?' anim':''}">${body}</main></div></div>
-  ${view==='take'&&n?`<div class="bar"><button data-a="cart" ${tmode==='in'?'style="background:linear-gradient(135deg,#1E9E55,#34C759);box-shadow:0 8px 22px rgba(52,199,89,.35)"':''}>${tmode==='in'?'Добавить на склад':'Записать расход'} <em>· ${n} ${plural(n)}</em></button></div>`:''}
-  ${sheet?`<div class="ov" data-a="close"><div class="sh" role="dialog" aria-modal="true"><div class="hdl"></div>${sheetView()}</div></div>`:''}`;
+  const sk=me.id+me.role+me.name;
+  if(sk!==shellKey){shellKey=sk;
+    app.innerHTML=`<div class="shell"><nav class="nav"><div class="brand"><span class="lg"><img src="img/fox.jpg" alt=""></span><span><b>FOX<span>idrinks</span></b><small>склад</small></span></div><div class="tabs" id="tabs">${tabs.map(t=>`<button data-a="nav" data-id="${t[0]}">${ICON[t[2]]}<span>${t[1]}</span></button>`).join('')}</div><div class="who"><span class="av">${esc(me.name[0])}</span><span><b style="font-weight:600">${esc(me.name)}</b><small>${dir?'директор':'работник'}</small></span></div></nav>
+  <div class="body"><header class="hd"><div class="top" id="hdTop"></div><h1 id="hdT"></h1><img class="mascot" src="img/fox.jpg" alt=""></header>
+  <main class="mn" id="mn"></main></div></div><div id="barSlot"></div><div id="shSlot"></div>`;lastVK=''}
+  const tabId=view==='order'?'stock':view;
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.id===tabId));
+  document.getElementById('hdTop').innerHTML=left+right;
+  const ht=document.getElementById('hdT');if(ht.textContent!==titles[view])ht.textContent=titles[view];
+  const mn=document.getElementById('mn');
+  const vk=view+tmode,changed=vk!==lastVK;
+  mn.innerHTML=body;
+  if(changed&&lastVK){const idx=tabs.findIndex(t=>t[0]===tabId),dirn=view===lastVK.replace(/(in|out)$/,'')?0:(idx>=lastTabIdx?1:-1);lastTabIdx=idx;
+    mn.classList.remove('enter','enter-l','enter-r');void mn.offsetWidth;mn.classList.add(dirn>0?'enter-r':dirn<0?'enter-l':'enter');}
+  else if(!lastVK){lastTabIdx=tabs.findIndex(t=>t[0]===tabId)}
+  lastVK=vk;
+  document.getElementById('barSlot').innerHTML=view==='take'&&n?`<div class="bar"><button data-a="cart" ${tmode==='in'?'style="background:linear-gradient(135deg,#1E9E55,#34C759);box-shadow:0 8px 22px rgba(52,199,89,.35)"':''}>${tmode==='in'?'Добавить на склад':'Записать расход'} <em>· ${n} ${plural(n)}</em></button></div>`:'';
+  const ss=document.getElementById('shSlot'),wasOpen=!!ss.firstChild;
+  ss.innerHTML=sheet?`<div class="ov${wasOpen?' still':''}" data-a="close"><div class="sh" role="dialog" aria-modal="true"><div class="hdl"></div>${sheetView()}</div></div>`:'';
   if(view==='take')drawTiles();
   if(flashIds.size)document.querySelectorAll('main [data-id]').forEach(el=>{if(flashIds.has(el.dataset.id)){const c=el.closest('.cell')||el;c.classList.add('flash')}});
   alertsNotify();
@@ -491,7 +512,7 @@ function staffView(){return `<div><div class="gh"><span>НОВЫЙ РАБОТН�
  <div><div class="gh"><span>ВСЕ РАБОТНИКИ</span></div><div class="grp ic">${S.users.map(u=>`<div class="cell"><span class="av">${esc(u.name[0])}</span><span class="tx"><span>${esc(u.name)}</span><small>${esc(u.login)}${u.role==='dir'?' · директор':''}</small></span>
   <button class="tlink" style="font-size:15px" data-a="pass" data-id="${u.id}">Пароль</button>${u.id!==me.id?`<button class="tlink" style="font-size:15px;color:var(--red)" data-a="delu" data-id="${u.id}" aria-label="Удалить ${esc(u.name)}">Удалить</button>`:''}</div>`).join('')}</div></div>`}
 const okImg=u=>typeof u==='string'&&(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(u)||/^img\/p\/r\d\d\.webp$/.test(u));
-const dotH=(p,sz)=>`<span class="dot" style="${sz?`width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.44)}px;`:''}background:${okImg(p.img)&&p.img.startsWith('img/')?'#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)':esc(p.color)}">${okImg(p.img)?(p.img.startsWith('img/')?`<img src="${p.img}" alt="" style="width:100%;height:100%;object-fit:contain">`:`<img src="${p.img}" alt="" style="width:100%;height:100%;object-fit:cover">`):esc(p.name[0])}</span>`;
+const dotH=(p,sz)=>`<span class="dot" style="${sz?`width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.44)}px;`:''}background:${okImg(p.img)&&p.img.startsWith('img/')?'#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)':esc(p.color)}">${okImg(p.img)?(p.img.startsWith('img/')?`<img src="${p.img}" alt="" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain">`:`<img src="${p.img}" alt="" style="width:100%;height:100%;object-fit:cover">`):esc(p.name[0])}</span>`;
 const genPass=()=>'fox'+Math.floor(1000+Math.random()*9000);
 
 function sheetView(){
@@ -530,7 +551,7 @@ function sheetView(){
 }
 
 function act(a,id,el){
-  if(a==='nav'){view=id;pmode=false;psel=new Set();pconf=false;sheet=null;render();scrollTo(0,0);return}
+  if(a==='nav'){if(view===id&&!sheet){scrollTo({top:0,behavior:'smooth'});return}view=id;pmode=false;psel=new Set();pconf=false;sheet=null;render();scrollTo(0,0);return}
   if(a==='logout'){LS.set('foxy_me',null);me=null;cart={};render();return}
   if(a==='tile'){const p=P(id);if(tmode==='out'){if(!(p.qty>0)){toast('Нет на складе: '+p.name);return}if((cart[id]||0)>=p.qty){toast('Больше нет: осталось '+num(p.qty)+' '+p.unit);return}cart[id]=Math.min(p.qty,+(((cart[id]||0)+STEP[p.unit]).toFixed(2)));if(!how)how='плиткой';render();return}cart[id]=+(((cart[id]||0)+STEP[p.unit]).toFixed(2));if(!how)how='плиткой';render();return}
   if(a==='cart'){sheet={t:'cart'};render();return}
@@ -652,7 +673,7 @@ const onPhoto=async e=>{
 };
 document.getElementById('ph').addEventListener('change',onPhoto);
 document.getElementById('phg').addEventListener('change',onPhoto);
-const APPV='2026-12-12-b';
+const APPV='2026-12-12-c';
 async function checkUpd(){try{if(!/github\.io$/.test(location.hostname)||document.querySelector('.upd'))return;const t=await (await fetch('./index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV){const b=document.createElement('button');b.className='upd';b.textContent='Есть новая версия программы — обновить';b.onclick=()=>location.reload();document.body.appendChild(b)}}catch(e){}}
 setInterval(checkUpd,3*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()});
 render();
