@@ -162,6 +162,9 @@ body{background:var(--bg)}
 .grp,.wg div,.card,.note{border-radius:18px;box-shadow:0 2px 10px rgba(120,60,20,.06)}
 .wg div{position:relative;overflow:hidden}
 .wg div::after{content:"";position:absolute;right:-18px;top:-18px;width:60px;height:60px;border-radius:50%;background:var(--fill)}
+.flash{animation:fl 2.4s ease-out}
+@keyframes fl{0%,30%{background:#FFE3B8}100%{background:var(--cell)}}
+.upd{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:8;border:0;border-radius:999px;background:var(--ink);color:var(--bg);padding:12px 18px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .bell{position:relative;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex:none}
 .bn{position:absolute;top:-4px;right:-4px;background:#E5484D;color:#fff;font-size:11px;font-weight:700;border-radius:999px;min-width:18px;height:18px;padding:0 5px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;animation:pop .5s}
 .wg b,.wg small{position:relative;z-index:1}
@@ -258,6 +261,19 @@ function undo(id){const i=S.history.findIndex(x=>x.id===id);if(i<0)return;const 
 const canUndo=x=>me&&(me.role==='dir'||(x.uid===me.id&&Date.now()-x.t<30*60000));
 function delProds(ids){const gone=S.products.filter(p=>ids.includes(p.id));if(!gone.length)return '';S.products=S.products.filter(p=>!ids.includes(p.id));ids.forEach(id=>delete cart[id]);const hid=uid();S.history.push({id:hid,t:Date.now(),uid:me.id,name:me.name,type:'del',items:gone.map(p=>({pid:p.id,n:p.name,q:p.qty,u:p.unit})),snap:gone,how:''});save();return hid}
 const LV=q=>q<4?'red':q<7?'yel':'grn';const LVC={red:'var(--red)',yel:'#E8A000',grn:'var(--ok)'};
+let needRender=false,flashIds=new Set();
+const descH=x=>(x.type==='in'?'привёз(ла)':x.type==='new'?'добавил(а) товар':x.type==='del'?'удалил(а)':'взял(а)')+': '+x.items.map(i=>i.n+' '+num(i.q)+' '+i.u).join(', ');
+function remoteUpdate(N){
+  const oldH=new Set((S.history||[]).map(x=>x.id)),oldQ={};(S.products||[]).forEach(p=>oldQ[p.id]=p.qty);
+  const fresh=(N.history||[]).filter(x=>!oldH.has(x.id)&&(!me||x.uid!==me.id));
+  const changed=(N.products||[]).filter(p=>oldQ[p.id]!==p.qty).map(p=>p.id);
+  S=N;LS.set('foxy_state',JSON.stringify(S));if(me)me=S.users.find(u=>u.id===me.id)||null;
+  changed.forEach(id=>flashIds.add(id));setTimeout(()=>{changed.forEach(id=>flashIds.delete(id))},4000);
+  if(fresh.length&&me){const x=fresh[fresh.length-1];toast(fresh.length>1?`Обновлено: ${fresh.length} записей. Последняя — ${x.name} ${descH(x)}`:`${x.name} ${descH(x)}`)}
+  const a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='SELECT')&&a.id!=='srch'){needRender=true;return}
+  render();
+}
+document.addEventListener('focusout',()=>{if(needRender){setTimeout(()=>{const a=document.activeElement;if(!(a&&(a.tagName==='INPUT'||a.tagName==='SELECT'))){needRender=false;render()}},50)}});
 function lowCheck(p,was){
   const mn=p.min>0?p.min:4;
   const zero=p.qty<=0&&was>0,cross=was>=mn&&p.qty<mn;
@@ -308,6 +324,7 @@ function render(){
   ${view==='take'&&n?`<div class="bar"><button data-a="cart" ${tmode==='in'?'style="background:linear-gradient(135deg,#1E9E55,#34C759);box-shadow:0 8px 22px rgba(52,199,89,.35)"':''}>${tmode==='in'?'Добавить на склад':'Записать расход'} <em>· ${n} ${plural(n)}</em></button></div>`:''}
   ${sheet?`<div class="ov" data-a="close"><div class="sh" role="dialog" aria-modal="true"><div class="hdl"></div>${sheetView()}</div></div>`:''}`;
   if(view==='take')drawTiles();
+  if(flashIds.size)document.querySelectorAll('main [data-id]').forEach(el=>{if(flashIds.has(el.dataset.id)){const c=el.closest('.cell')||el;c.classList.add('flash')}});
   alertsNotify();
 }
 const plural=n=>n%10===1&&n%100!==11?'товар':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'товара':'товаров');
@@ -635,8 +652,20 @@ const onPhoto=async e=>{
 };
 document.getElementById('ph').addEventListener('change',onPhoto);
 document.getElementById('phg').addEventListener('change',onPhoto);
+const APPV='2026-12-12-a';
+async function checkUpd(){try{if(!/github\.io$/.test(location.hostname)||document.querySelector('.upd'))return;const t=await (await fetch('./index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV){const b=document.createElement('button');b.className='upd';b.textContent='Есть новая версия программы — обновить';b.onclick=()=>location.reload();document.body.appendChild(b)}}catch(e){}}
+setInterval(checkUpd,3*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()});
 render();
 try{if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+const GEMKEY='';
+function gemini(){if(!GEMKEY)return null;
+  const f=async(prompt,opts={})=>{const parts=[{text:prompt}];
+    for(const b of (opts.images||[])){const buf=new Uint8Array(await b.arrayBuffer());let bin='';for(let i=0;i<buf.length;i+=8192)bin+=String.fromCharCode.apply(null,buf.subarray(i,i+8192));parts.push({inline_data:{mime_type:'image/jpeg',data:btoa(bin)}})}
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key='+GEMKEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts}],generationConfig:{temperature:0.2,responseMimeType:'application/json'}})});
+    if(r.status===429)throw {code:'rate_limited'};
+    if(!r.ok)throw {code:'http_'+r.status,message:(await r.text()).slice(0,160)};
+    const j=await r.json();const text=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');return {text}};
+  f.limits=async()=>({images:true});return f}
 const FBC={apiKey:"AIzaSyAGRBpNv5XTEEjRJlH-U7LF2y5JekTbvP0",authDomain:"foxidrinks-11d38.firebaseapp.com",projectId:"foxidrinks-11d38",storageBucket:"foxidrinks-11d38.firebasestorage.app",messagingSenderId:"229838717100",appId:"1:229838717100:web:549f76f0731da0f1ad1f09"};
 const ldS=src=>new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=src;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
 async function fbInit(){
@@ -651,7 +680,7 @@ async function fbInit(){
 (async()=>{
   const cl=window.claude;let d=null;
   if(cl&&cl.use){dlPr=cl.use('downloads').catch(()=>null);samplePr=cl.use('sample').then(s=>{sample=s;return s}).catch(()=>null);d=await cl.use('db').catch(()=>null)}
-  else d=await fbInit().catch(()=>null);
+  else{const g=gemini();if(g){sample=g;samplePr=Promise.resolve(g)}d=await fbInit().catch(()=>null)}
   if(!d)return;
   const ref=d.doc('app/state');
   let done=false;const tm=setTimeout(()=>{done=true},10000);
@@ -661,7 +690,7 @@ async function fbInit(){
     db=d;
     if(catDirty){catDirty=false;save()}
     if(!snap.exists&&snap.metadata&&snap.metadata.fromCache===false)save();
-    ref.onSnapshot(s=>{if(!s.exists)return;const a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='SELECT'))return;S=mig(JSON.parse(JSON.stringify(s.data())));LS.set('foxy_state',JSON.stringify(S));if(me)me=S.users.find(u=>u.id===me.id)||null;render()});
+    ref.onSnapshot(s=>{if(!s.exists||(s.metadata&&s.metadata.hasPendingWrites))return;remoteUpdate(mig(JSON.parse(JSON.stringify(s.data()))))});
   }catch(err){clearTimeout(tm)}
 })();
 }
