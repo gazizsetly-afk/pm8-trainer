@@ -295,7 +295,7 @@ function alertsNotify(){
   try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}
   try{if(window.Notification&&Notification.permission==='granted')new Notification('FOXidrinks: '+(a.zero?'закончился товар':'мало товара'),{body:`${a.n}: осталось ${qu(a.q,a.u)} (минимум ${num(a.min)})`,icon:'img/fox.jpg'})}catch(e){}
 }
-function login(){me=S.users.find(u=>u.id===LS.get('foxy_me'))||null;if(me&&view==='take'&&me.role==='dir')view='stock'}
+function login(){me=S.users.find(u=>u.id===LS.get('foxy_me'))||null;if(me&&view==='take')view='stock'}
 login();
 
 const CHEV='<svg class="chev" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5L7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -305,7 +305,7 @@ const P_GAL='<path d="M4 5h16v14H4z"/><circle cx="9" cy="10" r="1.6"/><path d="M
 function render(){
   if(!me){app.innerHTML=loginView();return}
   const dir=me.role==='dir';
-  const tabs=dir?[['stock','Склад','box'],['take','Расход','take'],['hist','История','clock'],['staff','Люди','ppl'],['me','Профиль','user']]:[['take','Расход','take'],['stock','Склад','box'],['hist','История','clock']];
+  const tabs=dir?[['stock','Склад','box'],['take','Расход','take'],['hist','История','clock'],['staff','Люди','ppl'],['me','Профиль','user']]:[['stock','Склад','box'],['take','Расход','take'],['hist','История','clock']];
   const titles={take:tmode==='in'?'Приход':'Расход',stock:'Склад',hist:'История',prod:'Товары',staff:'Работники',me:'Профиль',order:'Заявка'};
   if(view==='prod')view='stock';
   if(view==='me'&&!dir)view='take';
@@ -601,7 +601,7 @@ document.addEventListener('submit',e=>{
   const l=document.getElementById('lg').value.trim().toLowerCase(),p=document.getElementById('lp').value;
   const u=S.users.find(x=>x.login===l&&x.pass===p);
   if(!u){document.getElementById('le').textContent='Неверный логин или пароль';return}
-  LS.set('foxy_me',u.id);me=u;view=u.role==='dir'?'stock':'take';render();
+  LS.set('foxy_me',u.id);me=u;view='stock';render();
 });
 const onPhoto=async e=>{
   const file=e.target.files[0];if(!file)return;
@@ -652,7 +652,7 @@ const onPhoto=async e=>{
 };
 document.getElementById('ph').addEventListener('change',onPhoto);
 document.getElementById('phg').addEventListener('change',onPhoto);
-const APPV='2026-12-12-a';
+const APPV='2026-12-12-b';
 async function checkUpd(){try{if(!/github\.io$/.test(location.hostname)||document.querySelector('.upd'))return;const t=await (await fetch('./index.html?v='+Date.now(),{cache:'no-store'})).text();const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV){const b=document.createElement('button');b.className='upd';b.textContent='Есть новая версия программы — обновить';b.onclick=()=>location.reload();document.body.appendChild(b)}}catch(e){}}
 setInterval(checkUpd,3*60*1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()});
 render();
