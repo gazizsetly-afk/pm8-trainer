@@ -1,459 +1,658 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Тест ПМ 8</title>
-<meta name="description" content="Тренажёр экзаменационной тестовой базы по модулю ПМ 8 (КМ 8): 150 вопросов на казахском языке.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOXidrinks склад</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#F07A1A">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FOXidrinks">
+<meta name="claude:search" content="Складская программа для кафе: работники входят по логину и отмечают, какие ингредиенты взяли со склада, плиткой или по фото. Директор видит остатки, историю, делает заявку поставщику с ценами и итогом, правит товары и создаёт логины работникам. Оранжево-белый мобильный интерфейс, похож на приложение учёта склада.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{
-  --bg:#f5f4ef; --surface:#ffffff; --sunk:#ebe9e1; --ink:#1b1d1a; --muted:#5f625a; --line:#dcd9ce;
-  --accent:#0f766e; --accent-soft:#d9efec; --on-accent:#ffffff;
-  --pass:#16803c; --pass-soft:#dff2e5; --fail:#c0352b; --fail-soft:#fbe4e1; --warn:#a15c00;
-  --code-bg:#14201f; --code-ink:#dbe7e4;
-  --f-text:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
-  color-scheme:light;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#111413; --surface:#191d1c; --sunk:#222826; --ink:#e6ebe8; --muted:#97a19d; --line:#2c3431;
-  --accent:#4fd1c0; --accent-soft:#163430; --on-accent:#0c1312;
-  --pass:#4cc777; --pass-soft:#173222; --fail:#f2685d; --fail-soft:#3b1c19; --warn:#e0a24a;
-  --code-bg:#0b100f; --code-ink:#dbe7e4; color-scheme:dark;}}
-:root[data-theme="dark"]{
-  --bg:#111413; --surface:#191d1c; --sunk:#222826; --ink:#e6ebe8; --muted:#97a19d; --line:#2c3431;
-  --accent:#4fd1c0; --accent-soft:#163430; --on-accent:#0c1312;
-  --pass:#4cc777; --pass-soft:#173222; --fail:#f2685d; --fail-soft:#3b1c19; --warn:#e0a24a;
-  --code-bg:#0b100f; --code-ink:#dbe7e4; color-scheme:dark;}
-
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-text);font-size:15.5px;line-height:1.5;
-  padding:20px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px))}
-.wrap{max-width:840px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-code{font-family:var(--f-mono);font-size:.88em;background:var(--sunk);padding:1px 5px;border-radius:4px}
-
-header{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
-h1{font-size:clamp(22px,4.2vw,30px);font-weight:800;letter-spacing:-.02em;margin:0;line-height:1.15}
-.sub{color:var(--muted);margin:6px 0 0;font-size:14px}
-.theme{border:1px solid var(--line);background:var(--surface);border-radius:9px;width:38px;height:38px;flex:none;display:grid;place-items:center}
-.theme svg{width:18px;height:18px}
-
-.bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
-.seg{display:inline-flex;flex-wrap:wrap;background:var(--sunk);border-radius:10px;padding:3px;gap:2px}
-.seg button{border:0;background:transparent;padding:6px 12px;border-radius:8px;font-weight:700;font-size:14px;color:var(--muted)}
-.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
-.chk{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);user-select:none}
-.chk input{accent-color:var(--accent);width:16px;height:16px}
-.spacer{flex:1}
-.btn{border:1px solid var(--line);background:var(--surface);padding:7px 13px;border-radius:9px;font-weight:700;font-size:14px}
-.btn:hover:not(:disabled){border-color:var(--accent)}
-.btn:disabled{opacity:.45;cursor:default}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.btn.sm{padding:3px 10px;font-size:12.5px}
-.btn.warn{color:var(--fail)}
-
-details.map{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-details.map summary{cursor:pointer;font-weight:700;font-size:14px}
-details.map summary span{color:var(--muted);font-weight:500;margin-left:6px}
-.map-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--muted);margin:10px 0 6px}
-.map-head strong{color:var(--ink)}
-.grp{margin-top:8px}
-.grp-label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px}
-.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:4px}
-.cell{border:1px solid var(--line);background:var(--bg);border-radius:6px;height:30px;font-size:12px;font-weight:700;color:var(--muted);padding:0;font-variant-numeric:tabular-nums}
-.cell.ok{background:var(--pass-soft);border-color:transparent;color:var(--pass)}
-.cell.no{background:var(--fail-soft);border-color:transparent;color:var(--fail)}
-.cell.cur{outline:2px solid var(--accent);outline-offset:1px}
-.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}
-.dot.ok{background:var(--pass)} .dot.no{background:var(--fail)}
-
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px clamp(14px,3vw,24px)}
-.meta{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:600}
-.tally b{color:var(--pass)} .tally i{color:var(--fail);font-style:normal;font-weight:700}
-.prog{height:5px;background:var(--sunk);border-radius:4px;margin:10px 0 14px;overflow:hidden}
-.prog span{display:block;height:100%;background:var(--accent);transition:width .25s}
-.qtext{font-size:clamp(16.5px,2.4vw,18.5px);font-weight:700;margin:0 0 12px;line-height:1.4}
-pre{background:var(--code-bg);color:var(--code-ink);font-family:var(--f-mono);font-size:13.5px;line-height:1.55;padding:12px 14px;border-radius:10px;overflow-x:auto;margin:0 0 14px;tab-size:4}
-.opts{display:flex;flex-direction:column;gap:8px}
-.opt{display:flex;gap:11px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:11px;padding:10px 12px;transition:border-color .15s,background .15s}
-.opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
-.opt .l{flex:none;width:26px;height:26px;border-radius:7px;background:var(--sunk);display:grid;place-items:center;font-weight:800;font-size:13px}
-.opt .t{padding-top:2px;overflow-wrap:anywhere}
-.opt:disabled{cursor:default}
-.opt.good{border-color:var(--pass);background:var(--pass-soft)} .opt.good .l{background:var(--pass);color:#fff}
-.opt.bad{border-color:var(--fail);background:var(--fail-soft)} .opt.bad .l{background:var(--fail);color:#fff}
-.opt.pick{border-color:var(--accent);background:var(--accent-soft)} .opt.pick .l{background:var(--accent);color:var(--on-accent)}
-.opt.dim{opacity:.55}
-.fb{margin-top:12px;padding:10px 13px;border-radius:10px;font-weight:700;font-size:14.5px}
-.fb.ok{background:var(--pass-soft);color:var(--pass)} .fb.no{background:var(--fail-soft);color:var(--fail)}
-.nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
-.hint{font-size:12.5px;color:var(--muted)}
-kbd{font-family:var(--f-mono);font-size:11px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--bg)}
-@media (hover:none){.hint{display:none}}
-
-.result{text-align:center;padding:8px 0}
-.score{font-size:clamp(44px,10vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
-.grade{display:inline-block;margin-top:8px;font-weight:800;font-size:18px;padding:3px 12px;border-radius:8px;background:var(--accent-soft);color:var(--accent)}
-.result p{color:var(--muted);margin:10px 0 0}
-.result .nav{justify-content:center}
-.review{margin-top:18px;display:flex;flex-direction:column;gap:10px;text-align:left}
-
-.search{width:100%;font:inherit;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
-.list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
-.item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.item .num{font-size:12.5px;color:var(--muted);font-weight:700;margin-bottom:4px}
-.item .q{font-weight:700;margin:0 0 10px}
-.item ol{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:3px}
-.item li{display:flex;gap:8px;padding:4px 8px;border-radius:7px;color:var(--muted);font-size:14.5px}
-.item li b{flex:none}
-.item li.ans{color:var(--ink);background:var(--pass-soft);font-weight:700}
-.item li.ans b{color:var(--pass)}
-.item li.mine{background:var(--fail-soft);color:var(--ink)}
-.item li.mine b{color:var(--fail)}
-.empty{color:var(--muted);text-align:center;padding:28px 0;margin:0}
-.badge{font-size:11px;padding:1px 7px;border-radius:20px;font-weight:700;margin-left:4px}
-.badge.ok{background:var(--pass-soft);color:var(--pass)} .badge.no{background:var(--fail-soft);color:var(--fail)}
-.exam-set{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
-.exam-set label{font-size:14px;color:var(--muted);font-weight:600}
-.lead{margin:0;color:var(--muted)}
-.lead b{color:var(--ink)}
-footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:8px}
-@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+:root{color-scheme:light dark;--bg:light-dark(#F2F2F7,#000000);--cell:light-dark(#FFFFFF,#1C1C1E);--fill:light-dark(#E9E9EE,#2C2C2E);--sep:light-dark(rgba(60,60,67,.16),rgba(84,84,88,.5));--ink:light-dark(#000000,#FFFFFF);--mute:light-dark(#6D6D72,#98989F);--or:#F26B1D;--or2:light-dark(#C94F0A,#FF9F5A);--red:light-dark(#D70015,#FF6961);--ok:light-dark(#248A3D,#30D158);--card:var(--cell);--line:var(--sep);--f:-apple-system,"SF Pro Display",Inter,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 -apple-system,"SF Pro Text",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f);font-weight:700;margin:0;line-height:1.15;letter-spacing:-.01em}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div>
-      <h1>Тест ПМ 8 · КМ 8</h1>
-      <p class="sub">Объектілі-бағытталған бағдарламалау принциптері негізінде бағдарламалық модульдерді әзірлеу · 150 сұрақ</p>
-    </div>
-    <button class="theme" id="themeBtn" aria-label="Сменить тему" title="Сменить тему">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-    </button>
-  </header>
-
-  <div class="bar">
-    <div class="seg" role="group" aria-label="Режим">
-      <button data-mode="quiz">Тренировка</button>
-      <button data-mode="exam">Экзамен</button>
-      <button data-mode="list">Все ответы</button>
-    </div>
-    <div class="seg" role="group" aria-label="Раздел" id="secSeg">
-      <button data-sec="all">Все</button>
-      <button data-sec="8.1">ОН 8.1</button>
-      <button data-sec="8.2">ОН 8.2</button>
-      <button data-sec="8.3">ОН 8.3</button>
-      <button data-sec="8.4">ОН 8.4</button>
-    </div>
-  </div>
-
-  <div class="bar" id="quizbar">
-    <label class="chk"><input type="checkbox" id="shq"> Перемешать вопросы</label>
-    <label class="chk"><input type="checkbox" id="sho"> Перемешать варианты</label>
-    <span class="spacer"></span>
-    <button class="btn" id="wrongBtn">Только ошибки</button>
-    <button class="btn" id="restartBtn">Заново</button>
-  </div>
-
-  <details class="map" id="mapBox" open>
-    <summary>Карта вопросов<span id="sumTxt"></span></summary>
-    <div class="map-head">
-      <span>Верно: <strong id="cOk">0</strong></span>
-      <span>Ошибки: <strong id="cNo">0</strong></span>
-      <span>Не пройдено: <strong id="cNone">0</strong></span>
-      <span class="spacer"></span>
-      <span><i class="dot ok"></i>верно</span>
-      <span><i class="dot no"></i>ошибка</span>
-      <button class="btn sm warn" id="resetBtn">Сбросить прогресс</button>
-    </div>
-    <div id="cells"></div>
-  </details>
-
-  <main id="main"></main>
-  <footer>Высший IT-колледж ВКТУ им. Д. Серикбаева · экзаменационная тестовая база, 2026</footer>
-</div>
-
+<style>
+.shell{min-height:100vh}
+.body{max-width:720px;margin:0 auto}
+.hd{padding:14px 20px 6px}
+.hd .top{display:flex;justify-content:space-between;align-items:center;min-height:44px}
+.hd small{font-size:15px;color:var(--mute)}
+.out,.tlink{border:0;background:none;color:var(--or2);font-size:17px;padding:0 4px;min-height:44px}
+.hd h1{font-size:34px;margin-top:2px}
+.mn{padding:12px 16px 170px;display:flex;flex-direction:column;gap:22px}
+.gh{font-size:13px;color:var(--mute);padding:0 16px 7px;display:flex;justify-content:space-between;gap:10px}
+.gf{font-size:13px;color:var(--mute);padding:7px 16px 0;line-height:1.4}
+.grp{background:var(--cell);border-radius:12px;overflow:hidden}
+.cell{display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:48px;position:relative;width:100%;background:var(--cell);border:0;text-align:left;font-size:17px}
+button.cell:active,.cell .hit:active{background:var(--fill)}
+.cell+.cell::before{content:"";position:absolute;top:0;right:0;left:16px;border-top:.5px solid var(--sep)}
+.grp.ic .cell+.cell::before{left:72px}
+.cell .tx{flex:1;display:flex;flex-direction:column;gap:2px}
+.cell .tx small{font-size:14px;color:var(--mute)}
+.cell .tx small.low{color:var(--red)}
+.cell .rt{color:var(--mute);font-size:17px;white-space:nowrap}
+.cell.act{color:var(--or2)}
+.chev{width:9px;height:14px;flex:none;opacity:.35}
+.hit{flex:1;display:flex;align-items:center;gap:12px;border:0;background:none;text-align:left;padding:0;min-height:44px;margin:-10px 0}
+.dot{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:15px;flex:none;overflow:hidden}
+.dot img{border-radius:0!important}
+.sico{width:30px;height:30px;border-radius:7px;background:var(--or);display:flex;align-items:center;justify-content:center;flex:none}
+.srch{display:flex;align-items:center;gap:6px;background:var(--fill);border-radius:10px;padding:0 10px;height:38px}
+.srch input{border:0;background:none;outline:0;flex:1;font-size:17px;height:100%}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:4;background:light-dark(rgba(249,249,249,.92),rgba(22,22,22,.92));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:.5px solid var(--sep);padding-bottom:env(safe-area-inset-bottom)}
+.nav .tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);max-width:720px;margin:0 auto}
+.nav .tabs button{border:0;background:none;color:var(--mute);min-height:54px;font-size:11px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding-top:4px}
+.nav .tabs button.on{color:var(--or)}
+.brand,.who{display:none}
+.st{display:flex;align-items:center;flex:none;background:var(--fill);border-radius:9px;height:34px}
+.st button{width:44px;height:34px;border:0;background:none;font-size:20px;color:var(--ink);display:flex;align-items:center;justify-content:center}
+.st input{width:52px;height:34px;text-align:center;border:0;border-left:.5px solid var(--sep);border-right:.5px solid var(--sep);background:none;font-size:16px;font-weight:600}
+.plus{width:32px;height:32px;border-radius:50%;background:var(--fill);color:var(--or2);display:flex;align-items:center;justify-content:center;flex:none;font-size:22px;line-height:1}
+.bar{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:3;padding:0 16px 10px;display:flex;justify-content:center}
+.bar button{width:100%;max-width:688px;border:0;border-radius:14px;background:var(--or);color:#fff;height:52px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:17px;box-shadow:0 6px 20px rgba(242,107,29,.35)}
+.bar button em{font-style:normal;opacity:.85;font-weight:400}
+.bar button.dl{background:var(--red);box-shadow:none}
+.btn{border:0;border-radius:12px;background:var(--or);color:#fff;height:50px;padding:0 20px;font-weight:600;font-size:17px}
+.btn2{border:0;border-radius:12px;background:var(--fill);color:var(--or2);height:50px;padding:0 18px;font-weight:600;font-size:17px}
+.btn.w,.btn2.w{width:100%}
+.del{border:0;border-radius:12px;background:var(--fill);color:var(--red);height:50px;padding:0 18px;font-weight:600}
+.mute{color:var(--mute);font-size:15px}
+.err{color:var(--red);font-size:15px}.err:empty{display:none}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:var(--fill);border-radius:9px;padding:2px}
+.seg button{border:0;background:none;border-radius:7px;height:32px;font-size:14px;font-weight:500}
+.seg button.on{background:var(--cell);box-shadow:0 1px 4px rgba(0,0,0,.12);font-weight:600}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:0;background:var(--fill);border-radius:9px;height:36px;padding:0 16px;font-size:15px}
+.chip.on{background:var(--or);color:#fff;font-weight:600}
+.lbl{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}
+.in{height:44px;border:0;border-radius:10px;padding:0 12px;font-size:17px;background:var(--cell);width:100%;color:var(--ink)}
+.sh .in,.sh select.in{background:var(--cell)}
+.fld{display:flex;align-items:center;gap:12px}
+.fld>span{width:110px;flex:none}
+.fld input,.fld select{flex:1;border:0;background:none;outline:0;height:44px;font-size:17px;text-align:right;color:var(--ink)}
+.sw{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:16px;background:var(--fill);position:relative;flex:none;cursor:pointer;transition:background .2s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}
+.sw:checked{background:var(--ok)}.sw:checked::after{transform:translateX(20px)}
+.wg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wg div{background:var(--cell);border-radius:12px;padding:12px 14px}
+.wg small{display:block;font-size:13px;color:var(--mute)}
+.wg b{font-family:var(--f);font-size:26px;font-weight:700;white-space:nowrap}
+.wg .bad b{color:var(--red)}
+.trk{height:4px;border-radius:2px;background:var(--fill);overflow:hidden;margin-top:6px;max-width:220px}
+.trk i{display:block;height:100%;border-radius:2px}
+.ck{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--mute);flex:none;display:flex;align-items:center;justify-content:center}
+.ck.on{background:var(--or);border-color:var(--or)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--fill);color:var(--or2);display:flex;align-items:center;justify-content:center;font-weight:600;flex:none}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.sh{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:14px 14px 0 0;padding:8px 16px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+.sh .hdl{width:36px;height:5px;border-radius:3px;background:var(--sep);align-self:center;margin-bottom:4px}
+.sh h2{font-size:22px!important}
+.sh .row>div:first-child b{font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.card{background:var(--cell);border-radius:12px;padding:14px 16px}
+.note{background:var(--cell);border-radius:12px;padding:12px 16px;font-size:15px;line-height:1.4}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:15px}
+th,td{padding:10px 4px;border-bottom:.5px solid var(--sep);text-align:left;vertical-align:middle}
+thead th{font-size:12px;color:var(--mute);font-weight:500}
+td input{width:100%;height:36px;border:0;border-radius:8px;padding:0 6px;text-align:right;background:var(--fill);font-size:16px}
+.tot td,.tot th{border:0;font-weight:700;font-size:18px;padding-top:14px}
+td[id]{white-space:nowrap}
+.toast{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--cell);color:var(--ink);padding:10px 10px 10px 18px;border-radius:999px;font-weight:600;font-size:15px;z-index:9;display:flex;align-items:center;gap:12px;white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.18);min-height:48px}
+.toast button{border:0;background:var(--fill);color:var(--or2);border-radius:999px;height:34px;padding:0 14px;font-weight:600}
+.undo{border:0;background:none;color:var(--red);font-size:15px;padding:0;min-height:36px;text-align:left}
+.lbtxt{font-size:14px;line-height:1.35;color:var(--mute);margin-top:2px}
+.ph{width:100%;max-height:260px;object-fit:contain;border-radius:12px;background:var(--cell)}
+.spin{width:24px;height:24px;border:3px solid var(--fill);border-top-color:var(--or);border-radius:50%;animation:r .9s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+details summary{list-style:none;cursor:pointer}
+.login{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:64px 20px 40px}
+.login .appic{width:96px;height:96px;border-radius:22px;background:var(--or);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(242,107,29,.3)}
+.login form{width:100%;max-width:420px;display:flex;flex-direction:column;gap:16px;margin-top:30px}
+@media(min-width:900px){
+ .shell{display:grid;grid-template-columns:260px minmax(0,1fr)}
+ .nav{position:sticky;top:0;height:100vh;border-top:0;border-right:.5px solid var(--sep);padding:20px 12px;display:flex;flex-direction:column;gap:18px}
+ .nav .tabs{grid-auto-flow:row;grid-auto-columns:auto;gap:2px;margin:0}
+ .nav .tabs button{flex-direction:row;justify-content:flex-start;gap:12px;padding:0 12px;font-size:16px;min-height:44px;border-radius:10px;color:var(--ink)}
+ .nav .tabs button svg{color:var(--or)}
+ .nav .tabs button.on{background:var(--or);color:#fff}.nav .tabs button.on svg{color:#fff}
+ .brand,.who{display:flex;align-items:center;gap:10px;padding:4px 12px}
+ .brand .lg{width:36px;height:36px;border-radius:9px;background:var(--or);display:flex;align-items:center;justify-content:center}
+ .brand b{font-size:17px;display:block}
+ .brand small,.who small{display:block;font-size:13px;color:var(--mute)}
+ .who{margin-top:auto}
+ .hd{padding-top:30px}
+ .bar{left:260px}
+ .ov{align-items:center}.sh{border-radius:14px}.sh .hdl{display:none}
+ .wg{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+</style>
+<style>
+:root{--or:#F07A1A;--or2:light-dark(#B9520A,#FFAA66);--mus:#F2A71B;--blue:#2E8FD6;--pink:#F8BBD3;--bg:light-dark(#FFF7EF,#120c08);--cell:light-dark(#FFFFFF,#22170f);--fill:light-dark(#FBEDE1,#33241a);--ink:light-dark(#2B1A10,#FBEFE6);--mute:light-dark(#7A5C49,#C7A993)}
+body{background:var(--bg)}
+.bub{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bub i{position:absolute;bottom:-60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7),rgba(240,122,26,.18) 60%);animation:up linear infinite;opacity:.55}
+.bub i:nth-child(3n){background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7),rgba(248,187,211,.35) 60%)}
+.bub i:nth-child(4n){background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.6),rgba(90,50,30,.22) 60%)}
+@keyframes up{to{transform:translateY(-115vh) translateX(30px)}}
+.shell,.login{position:relative;z-index:1}
+.hd{margin:12px 12px 0;border-radius:26px;padding:16px 18px 20px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(115deg,rgba(232,104,16,.95) 0%,rgba(240,122,26,.9) 45%,rgba(242,167,27,.78) 100%),url(img/store.jpg) center 30%/cover;box-shadow:0 14px 34px rgba(240,122,26,.28)}
+.hd::after{content:"";position:absolute;right:-40px;bottom:-70px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hd .top{position:relative;z-index:2}
+.hd small{color:rgba(255,255,255,.9)}
+.hd h1{color:#fff;font-size:32px;position:relative;z-index:2;max-width:calc(100% - 96px);text-shadow:0 2px 10px rgba(120,40,0,.25)}
+.hd .out,.hd .tlink{color:#fff;background:rgba(255,255,255,.2);border-radius:999px;padding:0 14px;min-height:36px;font-size:15px;font-weight:600;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.mascot{position:absolute;right:16px;bottom:12px;width:78px;height:78px;border-radius:50%;border:3px solid #fff;object-fit:cover;z-index:2;box-shadow:0 8px 20px rgba(100,40,0,.3);animation:float 3.2s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-7px) rotate(-3deg)}}
+.mn.anim>*{animation:fu .45s cubic-bezier(.2,.8,.2,1) both}
+.mn.anim>*:nth-child(2){animation-delay:.06s}.mn.anim>*:nth-child(3){animation-delay:.12s}.mn.anim>*:nth-child(4){animation-delay:.18s}.mn.anim>*:nth-child(5){animation-delay:.24s}.mn.anim>*:nth-child(n+6){animation-delay:.3s}
+@keyframes fu{from{opacity:0;transform:translateY(14px)}}
+.grp,.wg div,.card,.note{border-radius:18px;box-shadow:0 2px 10px rgba(120,60,20,.06)}
+.wg div{position:relative;overflow:hidden}
+.wg div::after{content:"";position:absolute;right:-18px;top:-18px;width:60px;height:60px;border-radius:50%;background:var(--fill)}
+.bell{position:relative;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;flex:none}
+.bn{position:absolute;top:-4px;right:-4px;background:#E5484D;color:#fff;font-size:11px;font-weight:700;border-radius:999px;min-width:18px;height:18px;padding:0 5px;display:flex;align-items:center;justify-content:center;border:2px solid #fff;animation:pop .5s}
+.wg b,.wg small{position:relative;z-index:1}
+.hd .top{padding-right:92px}
+.hd .top small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:900px){.hd .top{padding-right:130px}}
+.wg .bad{background:linear-gradient(135deg,#E5484D,#F07A1A);color:#fff}.wg .bad small,.wg .bad b{color:#fff}.wg .bad::after{background:rgba(255,255,255,.18)}
+.sico{background:linear-gradient(135deg,#F07A1A,#F2A71B)}
+.btn,.bar button:not(.dl){background:linear-gradient(135deg,#EC6A12,#F2A71B);box-shadow:0 8px 22px rgba(240,122,26,.35)}
+.btn:active,.btn2:active,.bar button:active,.plus:active{transform:scale(.96)}
+.btn,.btn2,.plus,.bar button{transition:transform .12s}
+.plus{background:linear-gradient(135deg,#EC6A12,#F2A71B);color:#fff}
+.nav .tabs button.on svg{animation:pop .35s}
+@keyframes pop{40%{transform:scale(1.25)}}
+.nav .tabs button.on{color:var(--or)}
+.toast{animation:td .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes td{from{opacity:0;transform:translate(-50%,-14px)}}
+.sh{animation:su .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes su{from{transform:translateY(40px);opacity:.4}}
+.ov{animation:fd .25s}@keyframes fd{from{opacity:0}}
+.login{padding:0;justify-content:flex-end;min-height:100vh;overflow:hidden;color:#fff}
+.login .bgp{position:absolute;inset:0;background:url(img/store.jpg) center/cover;animation:kb 22s ease-in-out infinite alternate;z-index:-2}
+@keyframes kb{from{transform:scale(1.05)}to{transform:scale(1.22) translate(-3%,-2%)}}
+.login::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(240,122,26,.55) 0%,rgba(232,96,12,.82) 48%,rgba(150,60,10,.95) 100%)}
+.login .hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 20px 10px;text-align:center}
+.login .badge{width:150px;height:150px;border-radius:50%;border:5px solid #fff;object-fit:cover;box-shadow:0 18px 40px rgba(80,30,0,.4);animation:bin .8s cubic-bezier(.3,1.6,.5,1) both,float 3.4s ease-in-out .8s infinite}
+@keyframes bin{from{transform:scale(.4);opacity:0}}
+.wm{font-family:var(--f);font-weight:800;font-size:44px;letter-spacing:-.02em;margin-top:18px;line-height:1;text-shadow:0 4px 18px rgba(80,30,0,.35);animation:fu .6s .25s both}
+.wm span{color:#9BD3FF}
+.tagl{margin-top:10px;font-size:15px;opacity:.95;animation:fu .6s .4s both}
+.login form{background:rgba(255,255,255,.96);color:var(--ink);border-radius:28px 28px 0 0;padding:26px 20px max(30px,env(safe-area-inset-bottom));margin:20px auto 0;max-width:520px;animation:su .6s .3s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 -10px 40px rgba(80,30,0,.25)}
+.login form .grp{background:var(--fill);box-shadow:none}
+.login form .cell{background:transparent}
+.login .gf{color:var(--mute)}
+.brand .lg{background:none;overflow:hidden;border-radius:50%}
+.brand .lg img{width:100%;height:100%;object-fit:cover}
+.brand b span{color:var(--blue)}
+@media(min-width:900px){
+ .hd{margin:20px 0 0;padding:26px 30px 30px}.hd h1{font-size:40px}.mascot{width:110px;height:110px;right:28px;bottom:16px}
+ .nav{background:light-dark(rgba(255,255,255,.85),rgba(30,20,14,.85))}
+ .nav .tabs button.on{background:linear-gradient(135deg,#EC6A12,#F2A71B);color:#fff}
+ .login{flex-direction:row;align-items:stretch}
+ .login .hero{align-items:flex-start;text-align:left;justify-content:flex-end;padding:60px}
+ .login form{align-self:center;border-radius:28px;margin:0 60px 0 0;width:420px;padding:30px}
+ .wm{font-size:64px}
+}
+@media (prefers-reduced-motion:reduce){.bub{display:none}}
+</style>
+<div class="bub" aria-hidden="true"><i style="left:5%;width:18px;height:18px;animation-duration:19s;animation-delay:-3s"></i><i style="left:14%;width:10px;height:10px;animation-duration:24s;animation-delay:-11s"></i><i style="left:23%;width:26px;height:26px;animation-duration:28s;animation-delay:-6s"></i><i style="left:34%;width:12px;height:12px;animation-duration:21s;animation-delay:-15s"></i><i style="left:46%;width:20px;height:20px;animation-duration:26s;animation-delay:-2s"></i><i style="left:57%;width:9px;height:9px;animation-duration:18s;animation-delay:-9s"></i><i style="left:66%;width:24px;height:24px;animation-duration:30s;animation-delay:-18s"></i><i style="left:75%;width:14px;height:14px;animation-duration:22s;animation-delay:-5s"></i><i style="left:85%;width:30px;height:30px;animation-duration:33s;animation-delay:-13s"></i><i style="left:93%;width:11px;height:11px;animation-duration:20s;animation-delay:-7s"></i></div>
+<div id="app"><div class="login"><div class="top"><h1 style="font-size:34px">Foxy Drinks</h1><div>Загрузка…</div></div></div></div>
+<input type="file" id="ph" accept="image/*" capture="environment" hidden>
+<input type="file" id="phg" accept="image/*" hidden>
 <script>
-const Q = [[1,"8.1","Объектіге бағытталған бағдарламалау парадигмасының негізгі тұжырымдамасы қандай?",null,["Пәндік саланы күйді (өрістер) және мінез-құлықты (әдістер) біріктіретін объектілер түрінде модельдеу","Бағдарламаны жол нөмірлері бойынша қатаң орындау","Функциялар мен әдістерді қолданудан толық бас тарту","Кодты тікелей пәрмен жолына компиляциялау","Тек глобалдық айнымалыларды пайдалану"],0],[2,"8.1","Әдісті шақырған кезде C# тіліндегі берілген код нені шығарады?","class Person\n{\n    public string Name = \"Alex\";\n}\nPerson p = new Person();\nConsole.Write(p.Name);",["Person","Alex","null","Name","Компиляция қатесі"],1],[3,"8.1","Қандай қол жеткізу модификаторы класс элементін ТЕК осы класстың ішінде қолжетімді етеді?",null,["public","protected","private","internal","protected internal"],2],[4,"8.1","C# тіліндегі класс конструкторы қандай рөл атқарады?",null,["Объектіні жедел жадыдан жояды","Желілік қосылымның бар-жоғын тексереді","Бағдарлама кодын ассемблерге түрлендіреді","Объект жасалған кезде new кілт сөзі арқылы оның бастапқы күйін инициализациялайды","switch операторының орнын алмастырады"],3],[5,"8.1","C# тіліндегі келесі код үзіндісі нені шығарады?","class Car\n{\n    public int Speed;\n    public Car(int speed)\n    {\n        Speed = speed;\n    }\n}\nCar c = new Car(100);\nConsole.Write(c.Speed);",["0","speed","NullReferenceException","Car","100"],4],[6,"8.1","Объектіге бағытталған бағдарламалауда (ООП) инкапсуляция деп нені түсінеді?",null,["Класстың ішкі іске асырылуын жасыру және жария интерфейс (қасиеттер/әдістер) арқылы бақыланатын қолжетімділікті қамтамасыз ету","Класстың басқа класстың әдістерін мұрагерлікке алу мүмкіндігі","Аты бірдей бірнеше әдіс жасау","Объектілік кодты конфигурация файлдарына түрлендіру","Әдістің өзін-өзі шақыруы (рекурсия)"],0],[7,"8.1","C# тіліндегі қандай қол жеткізу модификаторы класс мүшесіне ағымдағы жинақ (.dll/.exe) шегінде қолжетімділікке рұқсат береді?",null,["private","internal","protected","sealed","abstract"],1],[8,"8.1","Жеке (private) айнымалыға қол жеткізуге тырысқанда бұл код нені шығарады?","class Account\n{\n    private int balance = 500;\n}\nAccount acc = new Account();\nConsole.Write(acc.balance);",["500","0","Компиляция қатесі: қорғау деңгейіне (private) байланысты balance қолжетімсіз","null","Balance"],2],[9,"8.1","C# тілінде автоқасиеттер (Auto-Properties) не үшін қолданылады?",null,["Процессордың жұмысын жылдамдату үшін","Жедел жадыны автоматты түрде тазалау үшін","Класты деректер базасымен байланыстыру үшін","Жасырын жабық өрісті (backing field) автоматты түрде жасай отырып, қасиетті қысқаша жариялау үшін","Интерфейстер жасау үшін"],3],[10,"8.1","Логикасы бар қасиетті қолданатын C# код үзіндісі нені шығарады?","class User\n{\n    private int _age;\n    public int Age\n    {\n        get => _age;\n        set => _age = value < 0 ? 0 : value;\n    }\n}\nUser u = new User();\nu.Age = -15;\nConsole.Write(u.Age);",["-15","null","15","ArgumentException","0"],4],[11,"8.1","C# тілінде бір класты екіншісінен мұрагерлікке алу үшін қандай кілт сөз қолданылады?",null,["Қос нүкте (:)","implements","inherits","extends","base"],0],[12,"8.1","Мұраланған әдісті шақырған кезде бұл код нені шығарады?","class Animal\n{\n    public void Eat() => Console.Write(\"Food\");\n}\nclass Dog : Animal { }\nDog d = new Dog();\nd.Eat();",["Dog","Food","Animal","Nothing","Компиляция қатесі"],1],[13,"8.1","C# тілінде негізгі класста еншілес класқа әдісті қайта анықтауға рұқсат беру үшін қандай кілт сөз қолданылады?",null,["override","sealed","virtual","static","new"],2],[14,"8.1","C# тілінде негізгі класстың виртуалды әдісін қайта анықтау үшін еншілес класста қандай кілт сөз қолданылады?",null,["virtual","shadow","base","override","abstract"],3],[15,"8.1","Полиморфизмі бар келесі код үзіндісі нені шығарады?","class Printer\n{\n    public virtual void Print() => Console.Write(\"Base\");\n}\nclass ColorPrinter : Printer\n{\n    public override void Print() => Console.Write(\"Color\");\n}\nPrinter p = new ColorPrinter();\np.Print();",["Base","Компиляция қатесі","BaseColor","Printer","Color"],4],[16,"8.1","Негізгі класқа base кілт сөзі арқылы қол жеткізген кезде бұл код нені шығарады?","class Parent\n{\n    public virtual void Greet() => Console.Write(\"Hi\");\n}\nclass Child : Parent\n{\n    public override void Greet()\n    {\n        base.Greet();\n        Console.Write(\"!\");\n    }\n}\nChild c = new Child();\nc.Greet();",["Hi!","!","Hi","Child!","ParentHi"],0],[17,"8.1","C# тілінде қандай кілт сөз осы класстан әрі қарай мұрагерлікке алуға тыйым салады?",null,["abstract","sealed","final","static","const"],1],[18,"8.1","sealed модификаторы бар класстан мұрагерлікке алуға тырысқанда қандай қате орын алады?","sealed class FinalClass { }\nclass SubClass : FinalClass { }",["Орындалу кезінде NullReferenceException","Компилятордан ескерту, бірақ жоба құрастырылады","Компиляция қатесі: мөрленген класстан (sealed class) мұрагерлікке алуға болмайды","Жедел жадының толып кетуі","Жақшалар синтаксисінің қатесі"],2],[19,"8.1","C# тіліндегі абстрактілі класс дегеніміз не?",null,["Тек статикалық айнымалылары бар класс","Құрамында әдістері жоқ класс","Тек бір функцияның ішінде қолжетімді класс","Данасын тікелей (new арқылы) жасау мүмкін емес және басқа класстар үшін негізгі үлгі болып табылатын класс","Мәтіндік файлдармен жұмыс істеуге арналған класс"],3],[20,"8.1","Абстрактілі класы бар келесі код үзіндісі нені шығарады?","abstract class Appliance\n{\n    public abstract void TurnOn();\n}\nclass Lamp : Appliance\n{\n    public override void TurnOn() => Console.Write(\"Light\");\n}\nAppliance a = new Lamp();\na.TurnOn();",["Appliance","TurnOn","Компиляция қатесі","Null","Light"],4],[21,"8.1","C# тіліндегі интерфейс (interface) дегеніміз не?",null,["Класс міндетті түрде іске асыруға тиіс әдістер мен қасиеттер жиынтығын олардың іске асырылымынсыз (C# 8.0 дейін) анықтайтын контракт","Пайдаланушының графикалық интерфейсі (WinForms/WPF)","Сандарды сақтауға арналған массивтің ерекше түрі","Операциялық жүйені баптау құралы","Қолданбаның конфигурация файлы"],0],[22,"8.1","C# тілінде класс интерфейсті іске асыру үшін қандай кілт сөз қолданылады?",null,["implements","Қос нүкте (:)","extends","interface","using"],1],[23,"8.1","C# тілінде бір класс бір мезгілде қанша интерфейсті іске асыра алады?",null,["Тек 1","Ең көбі 2","Көп (саны бойынша шектеу жоқ)","5-тен артық емес","Интерфейстерді іске асыруға болмайды"],2],[24,"8.1","C# тілінде интерфейсті анық (explicit) іске асырған кезде код нені шығарады?","interface IRunner\n{\n    void Run();\n}\nclass Athlete : IRunner\n{\n    void IRunner.Run() => Console.Write(\"Running\");\n}\nIRunner r = new Athlete();\nr.Run();",["Компиляция қатесі","Athlete","IRunner","Running","null"],3],[25,"8.1","C# тіліндегі қандай кілт сөз объект жасамай-ақ қолжетімді статикалық әдіс немесе класс жасауға мүмкіндік береді?",null,["void","const","virtual","dynamic","static"],4],[26,"8.1","Статикалық қасиеті бар келесі код үзіндісі нені шығарады?","class Counter\n{\n    public static int Count = 0;\n    public Counter()\n    {\n        Count++;\n    }\n}\nnew Counter();\nnew Counter();\nConsole.Write(Counter.Count);",["2","1","0","Counter","Компиляция қатесі"],0],[27,"8.1","C# тіліндегі мәндік тип (struct) пен сілтемелік тип (class) арасындағы басты айырмашылық неде?",null,["Құрылымдар айнымалыларды қамти алмайды","Құрылымдар стекте (stack) сақталады және мән бойынша көшіріледі, ал класстар үйіндіде (heap) сақталады және сілтеме бойынша беріледі","Класстарда әдістер болмайды","Құрылымдар тек деректер базасында қолданылады","Олардың арасында айырмашылық жоқ"],1],[28,"8.1","Құрылымды әдіске бергенде келесі код үзіндісі нені шығарады?","struct Point\n{\n    public int X;\n}\nstatic void Change(Point p)\n{\n    p.X = 100;\n}\nPoint pt = new Point { X = 10 };\nChange(pt);\nConsole.Write(pt.X);",["100","0","10","NullReferenceException","Компиляция қатесі"],2],[29,"8.1","КЛАССТЫ әдіске бергенде ұқсас код үзіндісі нені шығарады?","class PointClass\n{\n    public int X;\n}\nstatic void Change(PointClass p)\n{\n    p.X = 100;\n}\nPointClass pt = new PointClass { X = 10 };\nChange(pt);\nConsole.Write(pt.X);",["10","PointClass","0","100","Компиляция қатесі"],3],[30,"8.1","C# 9.0+ нұсқасында жазба типтері (record) не үшін қолданылады?",null,["Графиканы салуды жылдамдату үшін","for циклдерін ауыстыру үшін","Файлдарды дискіден жою үшін","Желілік протоколды баптау үшін","Мәндер бойынша салыстыруы кіріктірілген және қысқа синтаксисі бар өзгермейтін (immutable) деректер типтерін жасау үшін"],4],[31,"8.1","Екі жазбаны (record) салыстырған кезде C# кодының бұл үзіндісі нені шығарады?","public record Item(string Name, int Price);\nItem i1 = new Item(\"Pen\", 10);\nItem i2 = new Item(\"Pen\", 10);\nConsole.Write(i1 == i2);",["True","False","Null","Item(Pen, 10)","Компиляция қатесі"],0],[32,"8.1","Қандай кілт сөз параметрді әдіске сілтеме бойынша (by reference) оны өзгерту мүмкіндігімен беруге мүмкіндік береді?",null,["val","ref","out","in","static"],1],[33,"8.1","ref модификаторын қолданатын бұл код нені шығарады?","static void Modify(ref int n) => n += 5;\nint num = 10;\nModify(ref num);\nConsole.Write(num);",["10","5","15","0","Компиляция қатесі"],2],[34,"8.1","C# тіліндегі out модификаторының ref модификаторынан айырмашылығы неде?",null,["out тек интерфейстерде ғана қолданылады","out бар параметрді әдіс ішінде өзгертуге болмайды","out бар параметр тек жолдармен ғана жұмыс істейді","out бар параметрге шақырылатын әдістің ішінде одан шығуға дейін мән меншіктеу міндетті","Олардың арасында ешқандай айырмашылық жоқ"],3],[35,"8.1","this кілт сөзі бар келесі код үзіндісі нені шығарады?","class Box\n{\n    private int w;\n    public Box(int w)\n    {\n        this.w = w;\n    }\n    public int GetW() => w;\n}\nBox b = new Box(42);\nConsole.Write(b.GetW());",["0","w","Компиляция қатесі","Box","42"],4],[36,"8.1","C# тілінде деструктор (~ClassName()) шақырылғанда не болады?",null,["Деструкторды басқарылмайтын ресурстарды автоматты түрде босату үшін қоқыс жинағыш (Garbage Collector) шақырады","Деструктор бағдарламаны қайта іске қосады","Деструктор кодты .exe файлына компиляциялайды","Деструктор класстың көшірмесін жасайды","Деструктор файлды түсініктемелерден тазалайды"],0],[37,"8.1","Класста аты бірдей, бірақ параметрлерінің типтері/саны әртүрлі бірнеше әдіс жарияланса, не болады?",null,["Әдістерді қайта анықтау (Method Overriding)","Әдістерді қайта жүктеу (Method Overloading)","Компиляцияның синтаксистік қатесі","Шақырулар стегінің толып кетуі","Бағдарламаның циклге түсіп қалуы"],1],[38,"8.1","Келесі қайта жүктелген әдіс нені шығарады?","class Calc\n{\n    public int Add(int a, int b) => a + b;\n    public string Add(string a, string b) => a + b;\n}\nCalc c = new Calc();\nConsole.Write(c.Add(\"1\", \"2\"));",["3","1 2","12","0","Компиляция қатесі"],2],[39,"8.2","Бағдарламалық жасақтаманы жобалауда SOLID аббревиатурасы нені білдіреді?",null,["Икемді және сүйемелденетін код жасауға арналған объектіге бағытталған жобалаудың бес негізгі принципі","C# тестілеуге арналған фреймворктің атауы","Microsoft SQL Server деректер базасының атауы","CIL компиляторының спецификациясы","Желілік протоколдарды ресімдеу стандарты"],0],[40,"8.2","Бірыңғай жауапкершілік принципі (Single Responsibility Principle — SRP) неде?",null,["Қолданбаның барлық әдістері бір файлда жазылуы тиіс","Әрбір класстың өзгеруі үшін тек бір ғана себеп болуы тиіс (бір нақты анықталған міндетті орындауы тиіс)","Класста тек бір әдіс болуы тиіс","Барлық айнымалылар глобалдық болуы тиіс","Бағдарлама бір қадамда компиляциялануы тиіс"],1],[41,"8.2","Егер класс SRP принципін бұзса (God Object / «Құдайлық объект» болып табылса), қандай мәселе туындайды?",null,["Бағдарлама интернетке шықпай қалады","Процессор 90%-ға баяу жұмыс істей бастайды","Код тығыз байланысты, оқуға қиын, тестілеу мен сүйемелдеуге күрделі болып қалады","Барлық айнымалылар теріс болып қалады","Жоба файлдары жойылады"],2],[42,"8.2","Ашықтық/жабықтық принципі (Open/Closed Principle — OCP) неде?",null,["Жабық әдістерді (private) қолдануға тыйым салынған","Жобаның барлық файлдары барлық пайдаланушыларға жазу үшін ашық болуы тиіс","Барлық класстар public ретінде жарияланған болуы тиіс","Бағдарламалық бірліктер кеңейтуге ашық, бірақ бар кодты өзгертуге жабық болуы тиіс","Бастапқы код парольмен жабылуы тиіс"],3],[43,"8.2","Барбара Лисков алмастыру принципі (Liskov Substitution Principle — LSP) нені растайды?",null,["Еншілес класстардың әдістері NotImplementedException шығаруы тиіс","Ішкі класс жасалғанда негізгі класс жойылуы тиіс","Барлық ішкі класстар статикалық болуы тиіс","Интерфейстер бір-бірінен мұрагерлікке ала алмайды","Еншілес класс объектілері бағдарламаның жұмыс дұрыстығын бұзбай, негізгі класс объектілерін еркін алмастыра алуы тиіс"],4],[44,"8.2","Интерфейстерді бөлу принципі (Interface Segregation Principle — ISP) неде?",null,["Клиенттер өздері пайдаланбайтын интерфейстерге тәуелді болмауы тиіс (бір әмбебап интерфейстен гөрі көптеген мамандандырылған интерфейстер жақсы)","Барлық интерфейстер бір файлда болуы тиіс","Интерфейстерде кемінде 50 әдіс болуы тиіс","Бірден артық интерфейсті іске асыруға тыйым салынған","Интерфейстер тек негізгі типтер үшін жасалуы тиіс"],0],[45,"8.2","Тәуелділіктерді инверсиялау принципі (Dependency Inversion Principle — DIP) неде?",null,["Негізгі класстар еншілес класстарға тәуелді болуы тиіс","Жоғарғы деңгейдегі модульдер төменгі деңгейдегі модульдерге тәуелді болмауы тиіс; екі деңгей де абстракцияларға тәуелді болуы тиіс","Барлық тәуелділіктер глобалдық айнымалылар арқылы берілуі тиіс","Жобада интерфейстерді қолдануға тыйым салынған","Тәуелділіктер static кілт сөзімен жариялануы тиіс"],1],[46,"8.2","Код байланыстылығының қандай мәселесі «Жоғары байланыстылық» (High Coupling) терминімен белгіленеді?",null,["Жүйе компоненттерінің толық тәуелсіздігі","Бағдарламаның жоғары орындалу жылдамдығы","Модульдердің бір-біріне қатты тәуелділігі, бұл жағдайда бір класстағы өзгеріс басқа көптеген класстарда өзгерістер енгізуді талап етеді","Пайдаланылмайтын кодты автоматты түрде жою","Компиляция қателерінің болмауы"],2],[47,"8.2","C# модульдерін жобалау кезінде код сапасының қандай қасиетіне ұмтылу керек?",null,["Барлық кодты Program.cs файлына орналастыру","Жоғары байланыстылық (High Coupling) және әлсіз ұштасу (Low Cohesion)","Класстардың толық болмауы","Әлсіз байланыстылық (Low Coupling) және жоғары ұштасу (High Cohesion)","Әрбір әдісте goto операторын қолдану"],3],[48,"8.2","C# тіліндегі ерекше жағдайларды өңдеудің бұл блогы нені шығарады?","try\n{\n    int x = 0;\n    int y = 10 / x;\n}\ncatch (DivideByZeroException)\n{\n    Console.Write(\"ZeroErr\");\n}\nfinally\n{\n    Console.Write(\"Finally\");\n}",["Бағдарламаның авариялық тоқтауы","ZeroErr","Finally","10","ZeroErrFinally"],4],[49,"8.2","Пайдаланушылық ерекше жағдайды генерациялаған кезде бұл код нені шығарады?","static void CheckAge(int age)\n{\n    if (age < 0) throw new ArgumentException(\"Invalid\");\n}\ntry\n{\n    CheckAge(-5);\n}\ncatch (ArgumentException ex)\n{\n    Console.Write(ex.Message);\n}",["Invalid","-5","ArgumentException","0","Компиляция қатесі"],0],[50,"8.2","catch (Exception ex) блогының ішінде throw; және throw ex; шақыруларының басты айырмашылығы неде?",null,["throw ex; жылдамырақ жұмыс істейді","throw; бастапқы шақырулар стегін (Stack Trace) сақтайды, ал throw ex; шақырулар стегін қайта лақтыру орнымен қайта жазады","throw; тек циклдерде ғана қолданыла алады","throw ex; ерекше жағдай объектісін жояды","Олардың арасында айырмашылық жоқ"],1],[51,"8.2","Қандай жобалау паттерні (Design Pattern) жүйеде класстың тек бір данасының болуын кепілдендіреді?",null,["Observer (Бақылаушы)","Factory Method (Фабрикалық әдіс)","Singleton (Жалғыз дана)","Adapter (Адаптер)","Strategy (Стратегия)"],2],[52,"8.2","Singleton паттернін іске асыратын бұл C# коды нені шығарады?","class Singleton\n{\n    private static Singleton _instance;\n    public static Singleton Instance => _instance ??= new Singleton();\n}\nvar s1 = Singleton.Instance;\nvar s2 = Singleton.Instance;\nConsole.Write(s1 == s2);",["Singleton","False","Null","True","Компиляция қатесі"],3],[53,"8.2","«Фабрикалық әдіс» (Factory Method) паттерні не үшін қолданылады?",null,["Графикалық түймелер жасайды","Деректер базасынан объектілерді жояды","C# бағдарламаларын компиляциялауды жылдамдатады","Мәтіндік файлдарды шифрлауды қамтамасыз етеді","Суперкласта объектілер жасауға арналған интерфейсті ұсынады, бұл ішкі класстарға жасалатын объектілердің типін өзгертуге мүмкіндік береді"],4],[54,"8.2","«Стратегия» (Strategy) паттерні не үшін қолданылады?",null,["Ұқсас алгоритмдер тобын анықтайды, олардың әрқайсысын инкапсуляциялайды және орындалу кезінде өзара алмастырылатын етеді","Глобалдық айнымалылар жасайды","Желілік пакеттерді басқарады",".dll кітапханаларын компиляциялайды","Файлдарды ZIP-ке сығады"],0],[55,"8.2","Объектіге бағытталған модульдегі «Код иісі» (Code Smell) деген не?",null,["C# компиляторының синтаксистік қатесі","Бастапқы кодтағы архитектура немесе дизайн мәселелерінің ықтимал болуын көрсететін, рефакторингті талап ететін белгі","Орындалатын файлдың вирусты жұқтыруы","Жедел жадының ақауы","Қатты дискіде орынның жетіспеуі"],1],[56,"8.2","Бағдарламалық модульді рефакторингтеу деп нені түсінеді?",null,["SQL деректер базасын мәтіндік файлдармен ауыстыру","Жаңа графикалық формалар қосу","Сыртқы мінез-құлықты өзгертпей, кодты оқуды және сүйемелдеуді жеңілдету үшін оның ішкі құрылымын өзгерту","Тапсыру алдында бизнес-қателерді түзету","Жобадан барлық түсініктемелерді жою"],2],[57,"8.2","DRY (Don't Repeat Yourself) принципін қолданудың басты ережесі қандай?",null,["Бағдарламаны тек бір тілде жазу","Циклдерді бірден артық рет қолданбау","Бірден артық айнымалыны жарияламау","Қайталанатын бөліктерді жеке әдістерге/класстарға шығара отырып, бизнес-логика мен кодтың қайталануынан аулақ болу","Бағдарламаны екі рет іске қоспау"],3],[58,"8.2","KISS (Keep It Simple, Stupid) принципінің мәні неде?",null,["Бағдарламада графикалық интерфейс болмауы тиіс","Барлық функциялар бір жолға жазылуы тиіс","Код ескертусіз компиляциялануы тиіс","Объектіге бағытталған тәсілді қолдануға тыйым салынған","Жүйе қарапайым болып қалғанда, артық архитектурамен күрделендірілмегенде ең жақсы жұмыс істейді"],4],[59,"8.2","YAGNI (You Aren't Gonna Need It) принципі нені растайды?",null,["Нақты қажеттілік болмайынша, функционалдылықты «болашаққа» қосуға немесе архитектураны күрделендіруге болмайды","Үшінші тарап кітапханаларын қолдануға тыйым салынған","Модульдік тесттер жазудың қажеті жоқ","Қолданбаның жады тазартылмауы тиіс","Барлық айнымалылар object типті болуы тиіс"],0],[60,"8.2","Қорғаныс шарты (Guard Clause) бар келесі код үзіндісі нені шығарады?","static void Process(string data)\n{\n    if (string.IsNullOrEmpty(data)) return;\n    Console.Write(\"Valid\");\n}\nProcess(null);\nProcess(\"Test\");",["NullReferenceException","Valid","ValidValid","null","Компиляция қатесі"],1],[61,"8.2","null-мен біріктіру операторын (??) қолданғанда бұл код нені шығарады?","string input = null;\nstring result = input ?? \"Default\";\nConsole.Write(result);",["input","null","Default","NullReferenceException","Empty"],2],[62,"8.2","null-мен біріктіру арқылы меншіктеу операторы (??=) бар C# код үзіндісі нені шығарады?","string title = null;\ntitle ??= \"C# Guide\";\nConsole.Write(title);",["Empty","null","title","C# Guide","Компиляция қатесі"],3],[63,"8.2","C# тілінде null-ды тексеріп өтудің шартты операторы (?.) не үшін қолданылады?",null,["Класстарды деректер базасымен байланыстыру үшін","Объектіні жедел жадыдан жою үшін","Типтерді мәжбүрлі түрлендіру үшін","Циклдердің орындалуын жылдамдату үшін","NullReferenceException алу қаупінсіз әдісті қауіпсіз шақыру немесе объект мүшесіне қол жеткізу үшін"],4],[64,"8.2","?. операторы бар келесі код үзіндісі нені шығарады?","string text = null;\nConsole.Write(text?.Length ?? 0);",["0","NullReferenceException","null","-1","4"],0],[65,"8.2","Бағдарламалық жасақтаманың модульділігі деп нені түсінеді?",null,["Кодты бір монолитті файлға компиляциялау","Ірі жүйені тәуелсіз, әлсіз байланысқан және өзара алмастырылатын модульдерге (компоненттерге) бөлу","Кодты бір әзірлеушінің жазуы","Деректер базасын жедел жадыға орналастыру","Тек C# стандартты функцияларын пайдалану"],1],[66,"8.2","Inversion of Control (IoC / Басқаруды инверсиялау) деген не?",null,["Бағдарламалау тілін ауыстыру","Бағдарлама мәтінін артынан алға қарай аудару","Объектілерді жасау мен байланыстыруды басқару сыртқы контейнерге (IoC-контейнерге) берілетін архитектуралық принцип","Циклдер жұмысының нәтижелерін инверсиялау","Операциялық жүйені өшіру"],2],[67,"8.2","Тәуелділіктерді объектіге конструктор немесе қасиеттер арқылы беру жолымен IoC принципін қандай техника іске асырады?",null,["Static Linking","Method Overloading","Garbage Collection","Dependency Injection (Тәуелділіктерді енгізу — DI)","Reflection"],3],[68,"8.2","Тәуелділікті конструктор арқылы енгізетін келесі C# код үзіндісі нені шығарады?","interface ILogger\n{\n    void Log(string msg);\n}\nclass ConsoleLogger : ILogger\n{\n    public void Log(string msg) => Console.Write(msg);\n}\nclass Service\n{\n    private readonly ILogger _logger;\n    public Service(ILogger logger) => _logger = logger;\n    public void Run() => _logger.Log(\"Done\");\n}\nnew Service(new ConsoleLogger()).Run();",["Компиляция қатесі","ConsoleLogger","ILogger","NullReferenceException","Done"],4],[69,"8.2","Модульдік тесттер жазу кезінде интерфейстерді пайдаланудың артықшылығы неде?",null,["Интерфейстер нақты тәуелділіктерді (деректер базалары, API) жасанды объектілермен (Mocks / Stubs) алмастыруға мүмкіндік береді","Интерфейстер тесттердің іске қосылуын 100 есе жылдамдатады","Интерфейстер тесттер кодын автоматты түрде жазады","Интерфейстер қоқыс жинағыш қажеттілігін жояды","Интерфейстер қателердің шығарылуына тыйым салады"],0],[70,"8.2","C# 10+ нұсқасында ArgumentNullException.ThrowIfNull операторының көмегімен сілтемелік типке null мәнін меншіктеуге әрекет жасағанда C# коды нені шығарады?","static void Process(string arg)\n{\n    ArgumentNullException.ThrowIfNull(arg);\n}\ntry\n{\n    Process(null);\n}\ncatch (ArgumentNullException)\n{\n    Console.Write(\"CatchNull\");\n}",["null","CatchNull","Process","System.String","Компиляция қатесі"],1],[71,"8.2","Екі түрлі ерекше жағдайды өңдеген кезде бұл код нені шығарады?","try\n{\n    int[] arr =\n    {\n        1\n    }\n    ;\n    Console.Write(arr[5]);\n}\ncatch (IndexOutOfRangeException)\n{\n    Console.Write(\"IndexErr\");\n}\ncatch (Exception)\n{\n    Console.Write(\"GenErr\");\n}",["IndexErrGenErr","GenErr","IndexErr","1","5"],2],[72,"8.2","catch (Exception) блогының мамандандырылған ерекше жағдай блоктарынан КЕЙІН орналасуы неліктен ұсынылады?",null,["Бұл Windows операциялық жүйесінің шектеуі","Мұны қоқыс жинағыш талап етеді","Процессор жұмысын баяулатпау үшін","Себебі Exception барлық ерекше жағдайлардың негізгі класы болып табылады және бәрін ұстап алып, одан кейінгі блоктарды қол жетпейтін етеді","Өйткені Exception қате туралы хабарламаларды қамтымайды"],3],[73,"8.2","finally блогы бар келесі C# код үзіндісі нені шығарады?","static int GetVal()\n{\n    try\n    {\n        return 10;\n    }\n    finally\n    {\n        Console.Write(\"Fin\");\n    }\n}\nConsole.Write(GetVal());",["0","10Fin","10","Fin","Fin10"],4],[74,"8.2","«Кодты қайта пайдалану» (Code Reuse) ұғымы деп нені түсінеді?",null,["Бұрын жазылған және тестіленген модульдерді, класстарды немесе кітапханаларды бағдарламаның басқа бөліктерінде немесе жобаларда пайдалану","Код мәтінін Ctrl+C / Ctrl+V арқылы 10 файлға көшіру","Бағдарламаны сол деректермен қайта іске қосу","Бір файлды 5 рет компиляциялау","Тапсыру алдында айнымалылардың атын өзгерту"],0],[75,"8.2","C# тілінде есімдер кеңістігі (namespace) не үшін қолданылады?",null,["Диск кеңістігін ұлғайту үшін","Класстарды логикалық топтастыру және олардың арасындағы аттар қақтығысының алдын алу үшін","Деректер базасы файлдарын жасау үшін","Операциялық жүйенің жүктелуін жылдамдату үшін","C++ компиляторымен байланысу үшін"],1],[76,"8.2","Ресурсты автоматты түрде босату үшін using конструкциясын қолданатын C# кодының бұл үзіндісі нені шығарады?","class Resource : IDisposable\n{\n    public void Dispose() => Console.Write(\"Disposed\");\n}\nusing (var r = new Resource())\n{\n    Console.Write(\"Work\");\n}",["Work","DisposedWork","WorkDisposed","Disposed","Компиляция қатесі"],2],[77,"8.3","Roslyn/MSBuild компиляторы C# бастапқы кодын қандай аралық тілге трансляциялайды?",null,["CIL / MSIL (Common Intermediate Language / Microsoft Intermediate Language)","Нақты процессордың машиналық коды (x86/x64)","Таза JavaScript","HTML5 белгілеуі","Java байт-коды"],0],[78,"8.3",".NET ортасындағы CLR-дің JIT-компиляторы (Just-In-Time) қандай функция атқарады?",null,["Түсініктемелердегі емлені тексереді","Аралық IL-кодты бағдарлама орындалу кезінде тікелей процессордың машиналық нұсқауларына компиляциялайды","Бастапқы кодты әзірлеушінің серверіне жібереді","Қолданбаның графикалық белгішелерін жасайды","Қатты дискіні форматтайды"],1],[79,"8.3",".NET-тегі Debug және Release құрастыру конфигурацияларының басты айырмашылығы неде?",null,["Release .exe орындалатын файлдарын жасамайды","Debug тек серверлерде, ал Release смартфондарда жұмыс істейді","Debug жөндеу символдарын (.pdb) қамтиды және кодты оңтайландырмайды; Release оңтайландыруды қосады және жөндеу деректерін жояды","Debug кодты C++ тілінде компиляциялайды","Олардың арасында айырмашылық жоқ"],2],[80,"8.3","C# жобасындағы .csproj кеңейтімді файл не болып табылады?",null,["Жұмыс үстелінің суреті","SQL деректер базасының файлы","Орындалатын машиналық файл","Құрастыру параметрлерін, мақсатты платформаны (TargetFramework), кітапханалар мен пакеттерге сілтемелерді қамтитын жобаның XML-файлы","Пайдаланушылардың парольдері бар файл"],3],[81,"8.3",".NET экожүйесіндегі NuGet пакеттер менеджері не болып табылады?",null,["Бейнекарта драйвері","Бейнемонтаждауға арналған бағдарлама","Visual Studio вирусқа қарсы сканері","C тіліндегі кодтың компиляторы","Сыртқы кітапханалар мен жоба тәуелділіктерін іздеуге, орнатуға, жаңартуға және басқаруға арналған құрал"],4],[82,"8.3","C# тілінде жобаны құрастыру үшін dotnet пәрмен жолы интерфейсінің қандай пәрмені қолданылады?",null,["dotnet build","dotnet run","dotnet new","dotnet clean","dotnet restore"],0],[83,"8.3","Жоба файлында көрсетілген барлық тәуелділіктер мен NuGet пакеттерін қалпына келтіретін dotnet пәрмені қайсы?",null,["dotnet compile","dotnet restore","dotnet execute","dotnet pack","dotnet publish"],1],[84,"8.3","Дайын қолданбаны барлық тәуелділіктерімен бірге орналастыру үшін жариялауға қандай dotnet пәрмені қолданылады?",null,["dotnet test","dotnet build","dotnet publish","dotnet add","dotnet remove"],2],[85,"8.3",".NET платформасындағы жинақ (Assembly) дегеніміз не?",null,["Нұсқаулығы бар мәтіндік файл","Visual Studio орнату процесі","Жабдық сызбаларының жиынтығы",".dll немесе .exe файлы түріндегі, IL-кодты, метадеректерді және жинақ манифестін қамтитын компиляцияланған модуль",".cs бастапқы файлдарының массиві"],3],[86,"8.3","dotnet --version пәрмені консольде орындалғанда нені шығарады?",null,["Ағымдағы пайдаланушының аты","Windows нұсқасын","Экранның ажыратымдылығын","Қатты дисктің өлшемін","Орнатылған .NET SDK нұсқасын"],4],[87,"8.3","Жөндеу символдарының .pdb (Program Database) файлы не үшін арналған?",null,["Қадамдық жөндеуді жүргізу үшін компиляцияланған IL-кодты .cs бастапқы код жолдарымен байланыстырады","Графикалық интерфейс стильдерін сақтайды","Деректер базаларының парольдерін қамтиды",".dll файлдарының орнын алмастырады","Жобаны көшіруден қорғайды"],0],[88,"8.3","A және B жобалары арасында циклдік тәуелділік (Circular Dependency) болғанда не болады?",null,["Құрастыру 2 есе жылдамдайды","Құрастыру қатесі: A жобасы B-ға, ал B жобасы A-ға тәуелді болғандықтан, MSBuild компиляциялау ретін анықтай алмайды","Үшінші жоба автоматты түрде жасалады","Жобалар .zip файлына біріктіріледі","Бағдарлама ескертусіз компиляцияланады"],1],[89,"8.3","Классикалық .NET Framework-тегі GAC (Global Assembly Cache) дегеніміз не?",null,["Windows уақытша файлдарының қалтасы","Браузер кэші","Компьютердегі бірнеше қолданба үшін ортақ қатаң аталған (strong-named) жинақтардың жаһандық қоймасы","Пайдаланушылар деректер базасы","Компилятор параметрлерінің тізілімі"],2],[90,"8.3","MSBuild утилитасы қандай рөл атқарады?",null,["Веб-қолданбалар сервері","C# үшін мәтіндік редактор","Вирусқа қарсы қорғау құралы",".csproj файлын өңдейтін және компиляторларды шақыратын Microsoft жобаларын автоматты құрастыру платформасы","Пернетақта драйвері"],3],[91,"8.3",".csproj XML-файлындағы қандай тег пайдаланылатын мақсатты платформа нұсқасын көрсетеді (мысалы, net6.0 немесе net8.0)?",null,["<ImplicitUsings>","<Version>","<OutputType>","<Nullable>","<TargetFramework>"],4],[92,"8.3","Заманауи C# тілінде <Nullable>enable<\/Nullable> опциясы қосулы болғанда CS8600 ескертуі нені білдіреді?",null,["null мәнін қабылдамайтын айнымалыға null мәнін ықтимал меншіктеу (Nullable Reference Type)","Санды нөлге бөлу","Жөндеу деректер базасы файлының болмауы","Стектің толып кетуі","Жоба файлының аты дұрыс емес"],0],[93,"8.3","Үшінші тарап кітапханасындағы класты using Namespace; қоспай немесе жинаққа сілтемесіз қолдануға тырысқанда қандай компиляция қатесі пайда болады?",null,["CS0103: Ағымдағы контексте мұндай атау жоқ","CS0246: Тип немесе есімдер кеңістігінің атауы табылмады","CS0161: Код жолдарының барлығы мән қайтармайды","CS0029: Типті жасырын түрлендіруге болмайды","CS1002: Нүктелі үтір (;) күтілген"],1],[94,"8.3","dotnet clean пәрмені шақырылғанда не болады?",null,["C: дискісін форматтау",".cs код бастапқы файлдарын жою","bin және obj қалталарынан құрастырудың барлық аралық және қорытынды файлдарын жою","Windows оқиғалар журналын тазалау","Орнатылған NuGet пакеттерін жою"],2],[95,"8.3","Жоба сәтті құрастырылғаннан кейін bin/Debug/net8.0 қалтасында не болады?",null,["Құрастырудың уақытша логтары","Қолданбаның бастапқы коды","Visual Studio орнатқышы","Қорытынды компиляцияланған орындалатын файлдар (.exe/.dll), параметрлер файлдары және жөндеу символдары (.pdb)","Операциялық жүйенің сақтық көшірмесі"],3],[96,"8.3","C# жоба қалтасында obj ішкі каталогы не үшін жасалады?",null,["Жобалар архивтері үшін","Пайдаланушы суреттерін сақтау үшін","SQL деректер базасын сақтау үшін","Windows жаңартуларын жүктеу үшін","Құрастыру барысында MSBuild жасайтын компиляцияның уақытша аралық файлдарын сақтау үшін"],4],[97,"8.3","C# / .NET-те динамикалық қосылатын кітапхана файлының қандай кеңейтімі бар?",null,[".dll",".exe",".cs",".zip",".txt"],0],[98,"8.3","Жобаны құрастыру кезінде .exe кеңейтімді файл .dll кітапханасынан несімен ерекшеленеді?",null,[".dll жылдамырақ жұмыс істейді",".exe кіру нүктесін (Main) қамтиды және дербес процесс ретінде іске қосыла алады; .dll класстар кітапханасы болып табылады",".exe тек консольдік бағдарламалар үшін ғана жасалады",".dll құрамында әдістер бола алмайды","Олардың арасында ешқандай айырмашылық жоқ"],1],[99,"8.3","Ағымдағы C# жобасына NuGet пакетін (мысалы, Newtonsoft.Json) қосуға CLI-дің қандай пәрмені мүмкіндік береді?",null,["dotnet get Newtonsoft.Json","dotnet install Newtonsoft.Json","dotnet add package Newtonsoft.Json","dotnet nuget new Newtonsoft.Json","dotnet build package Newtonsoft.Json"],2],[100,"8.3","dotnet CLI көмегімен C# жобасынан орнатылған NuGet пакетін қалай жоюға болады?",null,["dotnet clean package PackageName","dotnet delete package PackageName","dotnet uninstall PackageName","dotnet remove package PackageName","dotnet drop PackageName"],3],[101,"8.3",".NET шешімінің (solution) түбіріндегі global.json файлы не болып табылады?",null,["Жоба файлдарының архиві","C# глобалдық айнымалыларын сақтау файлы","Серверге қосылу конфигурациясы","Visual Studio-ның барлық пайдаланушыларының тізімі","Құрастыру кезінде CLI пәрмендерін орындау үшін пайдаланылатын .NET SDK нақты нұсқасын көрсететін файл"],4],[102,"8.3",".NET жинағындағы [AssemblyVersion(\"1.0.0.0\")] атрибуты қандай рөл атқарады?",null,["CLR жүктегішінің сәйкестендіруі және үйлесімділікті басқаруы үшін жинақтың нұсқа нөмірін береді","Файлдың жасалған күнін көрсетеді","Процессордың разрядтылығын (32/64 бит) анықтайды","Жоба авторының атын орнатады","Компиляция жылдамдығын береді"],0],[103,"8.3",".NET қолданбасын жариялау кезінде «Компоненттерді байланыстыру» (Linking / IL Trimming) кезеңінде не болады?",null,["Пайдаланушы түсініктемелерін жою","Автономды орындалатын файлдың қорытынды өлшемін азайту үшін пайдаланылмайтын код пен кітапханаларды талдау және жою","Бағдарлама мәтінін форматтау","Кодты бұлттық қоймаға жіберу","Дискіні вирусқа тексеру"],1],[104,"8.3",".NET-тегі Self-Contained Deployment (автономды орналастыру) деген не?",null,["Жобаны флеш-жинақтауышқа орналастыру","Қолданбаны операциялық жүйесіз іске қосу","Қолданбаны қосылған .NET Runtime орындау ортасымен бірге жариялау; мақсатты компьютерге .NET алдын ала орнатуды қажет етпейді","Кодты HTML веб-бетіне компиляциялау","Бағдарламаны браузердің ішінде іске қосу"],2],[105,"8.3","Ағымдағы орындалатын жинақтың атын алу үшін қолданылатын бұл C# коды нені шығарады?","var name = System.Reflection.Assembly.GetExecutingAssembly().GetName().Name;\nConsole.Write(name != null);",["Assembly","False","NullReferenceException","True","0"],3],[106,"8.3","Visual Studio-да жинақты жөндеу кезінде «Modules» (Модульдер) терезесі не үшін қолданылады?",null,["Ашық беттердің тізімін көрсетеді","Windows қолжетімді жаңартуларының тізімін көрсетеді","Код стильдерін өңдеуге мүмкіндік береді","Дыбыстық эффектілерді басқарады","Процеске жүктелген барлық жинақтардың (.dll) тізімін, олардың жолдарын, жөндеу символдарының (.pdb) жүктелу күйін және жадтағы мекенжайларын көрсетеді"],4],[107,"8.3","Егер екі түрлі класстың бір есімдер кеңістігінде бірдей толық аты болса, құрастыру кезінде қандай қате туындайды?",null,["CS0101: Есімдер кеңістігінде бұл класс үшін анықтама бар","CS0001: Жады қатесі","CS0999: Компилятордың белгісіз қатесі","CS0005: Файл табылмады","Құрастыру сәтті аяқталады"],0],[108,"8.3","Тест жобасы бар каталогта консольде dotnet test пәрмені шақырылғанда ол қандай нәтиже береді?",null,["Жобадан барлық тесттерді жояды","Барлық автоматты модульдік тесттерді компиляциялауды және орындауды іске қосады, нәтижелер туралы есепті шығарады","Жаңа тест класын жасайды","Қолданбаны жөндеу режимінде іске қосады","Құжаттамасы бар браузерді ашады"],1],[109,"8.3","C# / .NET жобасының түбіріндегі .gitignore файлы не үшін арналған?",null,["C# компиляторының параметрлерін сақтайды","Компьютерден вирустарды жояды","Git жүйесіне қандай қалталар мен файлдардың (мысалы, bin/, obj/, .user, .pdb) репозиторийге түспеуі тиіс екенін көрсетеді","Әкімші парольдерін қамтиды","Редактордағы қаріпті баптайды"],2],[110,"8.3",".csproj файлындағы <OutputType>Exe<\/OutputType> параметрінің мақсаты қандай?",null,["Іске қосқаннан кейін қорытынды файлды жояды",".dll класстар кітапханасын жасайды","Консольге хабарламаларды шығаруды өшіреді","Компиляторға жобаны консольдік орындалатын қолданба (.exe) ретінде құрастыруды көрсетеді","Веб-сайтқа нұсқайды"],3],[111,"8.3","CIL/MSIL жинағының мазмұнын (аралық код пен метадеректер) қарауға қандай утилита мүмкіндік береді?",null,["Windows Media Player","Блокнот (Notepad)","MS Paint","Paint.NET","ILDASM / ilspy / dnSpy"],4],[112,"8.3","Орындалу кезінде .NET платформасының нұсқасын тексеретін C# кодының келесі үзіндісі нені шығарады?","var ver = Environment.Version;\nConsole.Write(ver.Major >= 4);",["True","False","0","Environment","NullReferenceException"],0],[113,"8.3","Тәуелді (Framework-Dependent) қолданбаны іске қосуға тырысқанда қажетті .NET Runtime нұсқасы болмаса, не болады?",null,["Қолданба C++ тіліне автоматты түрде компиляцияланады","Операциялық жүйе қажетті .NET Runtime жүктеп орнатуды ұсынатын жүйелік қате шығарады","Бағдарлама мәтіндік режимде іске қосылады","Компьютер қайта жүктеледі","Бағдарлама файлы автоматты түрде жойылады"],1],[114,"8.4","C# тіліндегі деректер типтерін түрлендіру (конвертациялау) рәсімі деп нені түсінеді?",null,["Бір типті айнымалының мәнін басқа типке (жасырын немесе анық) келтіру процесі","Қатты дискіні форматтау","Әзірлеу орталарында тақырыпты ауыстыру","C# кодын Python тіліне аудару","Айнымалыларды жадтан жою"],0],[115,"8.4","C# тіліндегі типтерді жасырын келтірудің бұл үзіндісі нені шығарады?","int num = 100;\ndouble val = num;\nConsole.Write(val);",["100.0","100","InvalidCastException","0","Компиляция қатесі"],1],[116,"8.4","C# тіліндегі типтерді анық келтірудің (Explicit Casting) бұл коды нені шығарады?","double pi = 3.99;\nint approx = (int)pi;\nConsole.Write(approx);",["3.99","4","3","0","InvalidCastException"],2],[117,"8.4","Объект типін қате анық келтіру кезінде орындалу барысында қандай ерекше жағдай орын алады?","object obj = \"Hello\";\nint n = (int)obj;",["IndexOutOfRangeException","NullReferenceException","DivideByZeroException","InvalidCastException","FormatException"],3],[118,"8.4","C# тілінде типтерді келтіру мүмкін болмағанда қауіпсіз as операторы өзін қалай ұстайды?",null,["Әдісті қайта іске қосады","InvalidCastException ерекше жағдайын шығарады","0 қайтарады","Бағдарламаның жұмысын тоқтатады","Ерекше жағдайды генерациялаусыз null мәнін қайтарады"],4],[119,"8.4","as операторы арқылы қауіпсіз келтіруі бар бұл код нені шығарады?","object data = \"Sample\";\nstring text = data as string;\nConsole.Write(text != null);",["True","False","Sample","NullReferenceException","0"],0],[120,"8.4","C# тілінде int.TryParse(string s, out int result) әдісі не үшін қолданылады?",null,["Жолдан таңбаларды жою үшін","Жолды бүтін санға қауіпсіз түрлендіру үшін: bool (сәтті/сәтсіз) қайтарады және қате болғанда ерекше жағдай шығармайды","Санды екілік жүйеге ауыстыру үшін","Мәтінді сығу үшін","Парольдерді шифрлау үшін"],1],[121,"8.4","int.TryParse арқылы жарамсыз жолды талдауға (парсинг) тырысқанда бұл код нені шығарады?","bool success = int.TryParse(\"abc\", out int val);\nConsole.Write($\"{success}:{val}\");",["FormatException","True:0","False:0","False:abc","Null"],2],[122,"8.4","C# тіліндегі деректерді сериализациялау (Serialization) процесі деген не?",null,["Деректер базасындағы кестені форматтау","Объектілерді жедел жадыдан жою","Кодты .exe файлына компиляциялау","C# объектісін немесе деректер құрылымын сақтау немесе беру үшін байттар тізбегіне/жолға (JSON, XML) түрлендіру","Қатты дискіні шифрлау"],3],[123,"8.4","Десериализация (Deserialization) деген не?",null,["Суреттерді сығу","Файлды дискіден жою","Кодты ассемблер нұсқауларына түрлендіру","Бағдарламаны жөндеу режимінде іске қосу","Сақталған форматтан (JSON, XML, байттар ағыны) C# объектісінің данасын қайта жасау"],4],[124,"8.4",".NET-тегі қандай есімдер кеңістігі JSON-мен жұмыс істеуге арналған жоғары өнімді класстарды (мысалы, JsonSerializer) ұсынады?",null,["System.Text.Json","System.IO","System.Xml","System.Data","System.Net"],0],[125,"8.4","Объектіні JSON жолына сериализациялағанда C# код үзіндісі нені шығарады?","public class Person\n{\n    public string Name { get; set; }\n}\nPerson p = new Person { Name = \"Tom\" };\nstring json = System.Text.Json.JsonSerializer.Serialize(p);\nConsole.Write(json.Contains(\"Tom\"));",["False","True","Tom","JsonException","0"],1],[126,"8.4","JSON жолынан C# объектісіне десериализация нені шығарады?","public class User\n{\n    public int Id { get; set; }\n}\nstring json = \"{\\\"Id\\\":42}\";\nUser u = System.Text.Json.JsonSerializer.Deserialize<User>(json);\nConsole.Write(u.Id);",["Id","0","42","JsonException","null"],2],[127,"8.4","Деректерді көшіру рәсімдерінде DTO (Data Transfer Objects — деректерді беру объектілері) не үшін қолданылады?",null,["Деректер базаларының драйверлері","Физикалық жабдықпен жұмыс істеуге арналған класстар","Автоматты рефакторинг құралдары","Деректерді қабаттар арасында немесе сыртқы жүйелерге қауіпсіз тасымалдауға арналған бизнес-логикасыз қарапайым класс-контейнерлер","Графикалық интерфейс контроллерлері"],3],[128,"8.4","Жүйелер арасында көшіру кезінде Деректерді сәйкестендіру (Data Mapping) ұғымы деп нені түсінеді?",null,["Роутерді баптау","Операциялық жүйенің сақтық көшірмесін жасау","Экраннан бейне жазу","C# кодын C++ тіліне трансляциялау","Бастапқы жүйе деректерінің өрістері мен құрылымдарын мақсатты жүйенің сәйкес өрістері мен типтерімен салыстыру процесі"],4],[129,"8.4","System.IO.File класының қандай әдісі файлдағы барлық мәтінді бір операциямен жолға оқуға мүмкіндік береді?",null,["File.ReadAllText(path)","File.OpenRead(path)","File.Create(path)","File.WriteAllText(path)","File.Copy(path)"],0],[130,"8.4","System.IO.File ішіндегі қандай әдіс жолдар массивін файлды жасай отырып немесе қайта жаза отырып, мәтіндік файлға жазу үшін қолданылады?",null,["File.ReadAllLines(path)","File.WriteAllLines(path, lines)","File.AppendText(path)","File.Delete(path)","File.Move(path)"],1],[131,"8.4","CSV-жолды жеке өрістерге бөлетін C# код үзіндісі нені шығарады?","string csvRow = \"Alex,25,Developer\";\nstring[] fields = csvRow.Split(',');\nConsole.Write(fields[1]);",["Developer","Alex","25","3","IndexOutOfRangeException"],2],[132,"8.4","Жолдар массивінің элементтерін string.Join әдісімен бір CSV-жолға біріктіру нені шығарады?","string[] data =\n{\n    \"Ivan\", \"30\", \"Manager\"\n}\n;\nstring row = string.Join(\";\", data);\nConsole.Write(row);",["data","Ivan,30,Manager","Ivan 30 Manager","Ivan;30;Manager","3"],3],[133,"8.4","Деректер базасына көшіру үшін күнді белгілі бір жолдық форматқа форматтау кезінде бұл код нені шығарады?","DateTime dt = new DateTime(2026, 11, 1);\nConsole.Write(dt.ToString(\"yyyy-MM-dd\"));",["FormatException","01.11.2026","2026/11/01","11-01-2026","2026-11-01"],4],[134,"8.4","Форматы дұрыс емес күні бар жолды DateTime.Parse арқылы талдауға тырысқанда қандай ерекше жағдай орын алады?","string invalidDate = \"not-a-date\";\nDateTime dt = DateTime.Parse(invalidDate);",["FormatException","NullReferenceException","DivideByZeroException","IndexOutOfRangeException","OverflowException"],0],[135,"8.4","Күнді жолдан нақты форматты көрсете отырып қауіпсіз түрлендіру үшін қандай әдісті қолдану керек?",null,["DateTime.Convert(...)","DateTime.TryParseExact(...)","DateTime.ToShortDateString()","DateTime.AddDays()","DateTime.Compare()"],1],[136,"8.4","Көшіру кезіндегі деректердің тұтастығын бақылау (Data Integrity) деп нені түсінеді?",null,["Деректер базасынан бастапқы кестелерді жою","Бастапқы файлдарды архиватормен сығу","Көшірілген деректердің бастапқы көзге дәл сәйкес келетінін, бұрмаланбағанын, жоғалтусыз және қайталанусыз екенін тексеру","Операциялық жүйенің парольдерін шифрлау","Интернет жылдамдығын өлшеу"],2],[137,"8.4","Көшіру рәсімінде Деректерді валидациялау (Data Validation) кезеңі дегеніміз не?",null,["Пайдаланушы интерфейсін жасау","C# жобасын компиляциялау","NuGet пакеттерін орнату","Енгізілетін деректердің бизнес-ережелерге, типтерге, диапазондық шектеулерге және сілтемелік тұтастық талаптарына сәйкестігін тексеру","Жөндеу символдарын жою"],3],[138,"8.4","Enum.TryParse көмегімен жолды санау (enum) мәніне түрлендіргенде бұл код нені шығарады?","enum Status\n{\n    Active, Inactive\n}\nEnum.TryParse(\"Active\", out Status st);\nConsole.Write(st == Status.Active);",["Null","False","Active","0","True"],4],[139,"8.4","Үлкен мәндерде жылжымалы үтірлі double санын int типіне түрлендіру кезінде қандай мәселе туындауы мүмкін?",null,["Толып кету (OverflowException) немесе санның бөлшек бөлігінің жоғалуы","Бағдарламаның циклге түсіп қалуы","Бағдарлама файлының жойылуы","Желімен байланыс қатесі","Процессордың өшуі"],0],[140,"8.4","Деректердің үлкен көлемін көшіру рәсімдерінде пакеттік өңдеу (Batch Processing) не үшін қолданылады?",null,["Графикалық адаптердің жұмысын жылдамдату","Жедел жадының толып кетуінің алдын алу және жүйеге түсетін жүктемені азайту үшін деректерді порциялармен (пакеттермен) өңдеу","Деректер базасын қолданудан толық бас тарту","Бастапқы кодты шифрлау","Деректер типтерін мәтіндікке ауыстыру"],1],[141,"8.4","Convert.ToInt32(null) қолданатын келесі C# код үзіндісі нені шығарады?","int val = Convert.ToInt32(null);\nConsole.Write(val);",["FormatException","NullReferenceException","0","null","-1"],2],[142,"8.4","Convert.ToInt32(null) мен int.Parse(null) әрекетінің басты айырмашылығы неде?",null,["Екі әдіс те null қайтарады","int.Parse әдісі 0 мәнін қайтарады","Екі әдіс те ерекше жағдай шығарады","Convert.ToInt32(null) әдісі 0 қайтарады, ал int.Parse(null) әдісі ArgumentNullException шығарады","Олардың арасында айырмашылық жоқ"],3],[143,"8.4","Объектіні булев мәніне Convert.ToBoolean(1) арқылы түрлендіретін C# код үзіндісі нені шығарады?","bool flag = Convert.ToBoolean(1);\nConsole.Write(flag);",["null","False","1","FormatException","True"],4],[144,"8.4","Көшіру скрипттерінде конвертациялау хаттамалары (Migration Audit Logs) не үшін жасалады?",null,["Көшірілген жазбалардың, анықталған қателердің, өткізіп алынған жолдардың тарихын және әрбір пакетті орындау күйін жазу","Уақытша қалталарды жою","Visual Studio компиляциясын жылдамдату","C: дискісін шифрлау","Модульдік тесттерді автоматты түрде жазу"],0],[145,"8.4","is операторы (Pattern Matching) арқылы тексерумен анық келтіруге тырысқанда бұл код нені шығарады?","object input = 100;\nif (input is int number)\n{\n    Console.Write(number + 50);\n}",["100","150","50","InvalidCastException","false"],1],[146,"8.4","Конвертациялауды орындау алдындағы келесі типтерді тексеру нені шығарады?","object val = \"123\";\nConsole.Write(val is string);",["123","False","True","String","0"],2],[147,"8.4","Сәйкес келмейтін жүйелер арасында деректерді көшіру кезінде аралық схемалар (Staging Area / аралық сақтау ДБ) не үшін қолданылады?",null,["Бастапқы файлдарды C# кодымен ауыстыру","Желілік адаптерлердің жұмыс жылдамдығын арттыру","Жөндеу жинақтарын жою","Деректерді мақсатты жүйеге түпкілікті жүктеу алдында уақытша сақтау, тазалау, трансформациялау және сапасын тексеру","Құжаттарды архивтеу"],3],[148,"8.4","Жаппай көшіру процесінде зақымдалған жазба анықталғанда қателерді өңдеудің қандай стратегиясы ұсынылады?",null,["Операциялық жүйені қайта жүктеу","Қатты дискіні дереу форматтау","Қатені елемеу және оны логқа жазбау","Жүйенің жұмысын тоқтатып, жобаны жою","Қатені логта тіркеу, зақымдалған жазбаны қателер кезегіне (Error Queue) өткізіп жіберу/сақтау және пакетті өңдеуді жалғастыру"],4],[149,"8.4","System.Text.Encoding қолдана отырып, байттар массивін жолға және кері түрлендіргенде келесі C# код үзіндісі нені шығарады?","string original = \"Data\";\nbyte[] bytes = System.Text.Encoding.UTF8.GetBytes(original);\nstring restored = System.Text.Encoding.UTF8.GetString(bytes);\nConsole.Write(restored == original);",["True","False","Data","Bytes","0"],0],[150,"8.4","Деректерді көшіру рәсімін орындау кезінде транзакциялылықтың (Atomicity) қандай басты ережесі сақталуы тиіс?",null,["Барлық деректер мәтіндік файлдарда сақталуы тиіс","Деректердің параллель пакеті толық орындалуы (Commit) немесе ақау болған жағдайда бастапқы күйге толық қайтарылуы (Rollback) тиіс","Көшіру жадты пайдаланбай орындалуы тиіс","Ақау болғанда деректер ішінара жойылуы тиіс","C# тілінде транзакцияларды қолдануға тыйым салынған"],1]];
-const SECS = [
-  ['8.1','ОН 8.1 · ООП негіздері'],
-  ['8.2','ОН 8.2 · Заманауи бағдарламалық модульдер'],
-  ['8.3','ОН 8.3 · Модульдерді құрастыру'],
-  ['8.4','ОН 8.4 · Деректерді көшіру және түрлендіру']
-];
-const GRADES = [[95,'A','Өте жақсы / Отлично'],[90,'A−','Өте жақсы / Отлично'],[85,'B+','Жақсы / Хорошо'],[80,'B','Жақсы / Хорошо'],[75,'B−','Жақсы / Хорошо'],[70,'C+','Жақсы / Хорошо'],[65,'C','Қанағаттанарлық / Удовл.'],[60,'C−','Қанағаттанарлық / Удовл.'],[55,'D+','Қанағаттанарлық / Удовл.'],[50,'D','Қанағаттанарлық / Удовл.'],[0,'F','Қанағаттанарлықсыз / Неудовл.']];
-const LET = 'ABCDE';
-const KEY = 'pm8kz-';
-const byNum = {}; Q.forEach(q => byNum[q[0]] = q);
-const $ = id => document.getElementById(id);
-function load(k){ try { const v = localStorage.getItem(KEY + k); return v ? JSON.parse(v) : null; } catch(e){ return null; } }
-function save(k, v){ try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch(e){} }
+{
+const app=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const num=n=>(+n||0).toLocaleString('ru-RU',{maximumFractionDigits:2});
+const tg=n=>Math.round(+n||0).toLocaleString('ru-RU')+' ₸';
+const when=t=>new Date(t).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const qu=(n,u)=>num(n)+' '+esc(u);
+const CAT=[['r01', 'Фольгированная форма круглая', null], ['r02', 'Рамен FoxiBooldak Карбонара 105 г', null], ['r03', 'Рамен FoxiBooldak 2X Spicy 105 г', null], ['r04', 'Смесь для мороженого Шоколад, Mister Ice 1 кг', null], ['r05', 'Порошок для мороженого Манго 1 кг', null], ['r06', 'Рамен Buldak Карбонара, Samyang 130 г', null], ['r07', 'Порошок для мороженого Морская соль 1 кг', null], ['r08', 'Порошок для мороженого Ванильный 1 кг', null], ['r09', 'Варенье персиковое 2,5 кг', null], ['r10', 'Чай чёрный Мэйжан 500 г', null], ['r11', 'Чай зелёный жасминовый 500 г', null], ['r12', 'Кокос, кусочки 1 кг', 'p3'], ['r13', 'Тапиока чёрная жемчужина 900 г', 'p4'], ['r14', 'Арахисовая паста натуральная', null], ['r15', 'Кофе Jacobs Monarch, 30 стиков', null], ['r16', 'Манговый джем 2 кг', null], ['r17', 'Сироп «Чёрный сахар» 2,5 кг', null], ['r18', 'Виноградный джем 2 кг', null], ['r19', 'Фруктовый мёд 3 кг', null], ['r20', 'Концентрат напитка Шоколад 5 кг', null]];
+let catDirty=false;
+function mig(st){if(!st)return st;if(!(st.catv>=1)&&st.products){CAT.forEach(([id,name,pid],i)=>{const p=pid&&st.products.find(x=>x.id===pid);if(p){p.name=name;p.img='img/p/'+id+'.webp'}else if(!st.products.some(x=>x.id===id))st.products.push({id,name,unit:'шт',price:0,min:0,qty:0,color:COLORS[i%10],hidden:false,img:'img/p/'+id+'.webp'})});st.catv=1;catDirty=true}const f=x=>(x==='бут'||x==='бутылка')?'шт':x;(st.products||[]).forEach(p=>p.unit=f(p.unit));(st.history||[]).forEach(h=>(h.items||[]).forEach(i=>i.u=f(i.u)));(st.alerts||[]).forEach(a=>a.u=f(a.u));return st}
+const STEP={'шт':1,'кг':0.1,'л':0.5};
+const COLORS=['#F26B1D','#6B2F91','#B5651D','#7A4E2D','#2E2340','#2F7FB5','#E25C8C','#0E8F7E','#4F6D7A','#C9A227'];
+const FOX='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 4l5 5h8l5-5v9a9 9 0 0 1-18 0z"/><circle cx="9" cy="13" r="1" fill="#fff"/><circle cx="15" cy="13" r="1" fill="#fff"/></svg>';
+const ICON={
+ cam:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+ take:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+ box:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-5 9 5v11H3z"/><path d="M8 20v-6h8v6"/></svg>',
+ clock:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ tag:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg>',
+ user:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-7 8-7s7 2.5 8 7"/></svg>',
+ ppl:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c1-4 4-6 7-6s6 2 7 6"/><path d="M16 4a3.5 3.5 0 0 1 0 7M19 14c1.5 1 2.5 3 3 6"/></svg>'
+};
+function seed(){
+  const P=[['Маракуйя','шт',450,10,14],['Сироп манго','шт',3500,5,3],['Сироп карамель','шт',3500,5,7],['Кокос','шт',900,8,6],['Тапиока','кг',2800,3,2.1],['Молоко','л',520,10,18],['Пломбир','кг',2400,5,9],['Стаканчики 400 мл','шт',25,200,40],['Трубочки','шт',8,300,500],['Сливки','л',1900,3,4]];
+  return {v:1,supplier:'',products:P.map((p,i)=>({id:'p'+i,name:p[0],unit:p[1],price:p[2],min:p[3],qty:p[4],color:COLORS[i%10],hidden:false})),
+    users:[{id:'u0',name:'Директор',login:'admin',pass:'1234',role:'dir'},{id:'u1',name:'Айжан',login:'aizhan',pass:'1111',role:'work'}],history:[]};
+}
+let mq='',lastVK='',tmode='out',phMode='take',pmode=false,psel=new Set(),pconf=false,samplePr=null,S=null,db=null,sample=null,me=null,view='take',cart={},how='',sheet=null,q='',hf='today',oq={},op={},oextra=[],saveT=null,phRes=null;
+try{S=JSON.parse(LS.get('foxy_state'))}catch(e){}
+if(!S||!S.products)S=seed();mig(S);if(catDirty)LS.set('foxy_state',JSON.stringify(S));
+const P=id=>S.products.find(p=>p.id===id);
+function save(){
+  if(S.history.length>400)S.history=S.history.slice(-400);
+  LS.set('foxy_state',JSON.stringify(S));
+  if(db){clearTimeout(saveT);saveT=setTimeout(()=>{db.doc('app/state').set(S).catch(()=>toast('Не сохранилось в облако, проверьте интернет'))},300)}
+}
+function toast(m,undoId){document.querySelectorAll('.toast').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.append(m);if(undoId){const b=document.createElement('button');b.textContent='Отменить';b.dataset.a='undo';b.dataset.id=undoId;t.append(b)}document.body.appendChild(t);setTimeout(()=>t.remove(),undoId?10000:2600)}
+function undo(id){const i=S.history.findIndex(x=>x.id===id);if(i<0)return;const x=S.history[i];if(x.type==='del'){(x.snap||[]).forEach(p=>{if(!P(p.id))S.products.push(p)});S.history.splice(i,1);save();document.querySelectorAll('.toast').forEach(t=>t.remove());toast('Товары вернулись');render();return}if(x.type==='new'){const pid=x.items[0]&&x.items[0].pid;S.products=S.products.filter(p=>p.id!==pid);delete cart[pid];S.history.splice(i,1);save();document.querySelectorAll('.toast').forEach(t=>t.remove());toast('Новый товар убран');render();return}x.items.forEach(it=>{const p=(it.pid&&P(it.pid))||S.products.find(p=>p.name===it.n);if(p)p.qty=+Math.max(0,p.qty+(x.type==='in'?-it.q:it.q)).toFixed(2)});S.history.splice(i,1);save();document.querySelectorAll('.toast').forEach(t=>t.remove());toast('Запись отменена, остатки вернулись');render()}
+const canUndo=x=>me&&(me.role==='dir'||(x.uid===me.id&&Date.now()-x.t<30*60000));
+function delProds(ids){const gone=S.products.filter(p=>ids.includes(p.id));if(!gone.length)return '';S.products=S.products.filter(p=>!ids.includes(p.id));ids.forEach(id=>delete cart[id]);const hid=uid();S.history.push({id:hid,t:Date.now(),uid:me.id,name:me.name,type:'del',items:gone.map(p=>({pid:p.id,n:p.name,q:p.qty,u:p.unit})),snap:gone,how:''});save();return hid}
+const LV=q=>q<4?'red':q<7?'yel':'grn';const LVC={red:'var(--red)',yel:'#E8A000',grn:'var(--ok)'};
+function lowCheck(p,was){
+  const mn=p.min>0?p.min:4;
+  const zero=p.qty<=0&&was>0,cross=was>=mn&&p.qty<mn;
+  if(!zero&&!cross)return;
+  S.alerts=S.alerts||[];
+  S.alerts.push({id:uid(),t:Date.now(),pid:p.id,n:p.name,q:p.qty,u:p.unit,min:p.min>0?p.min:4,by:me?me.name:'',zero,read:false});
+  if(S.alerts.length>100)S.alerts=S.alerts.slice(-100);
+}
+const shownA=new Set();let firstA=true;
+function alertsNotify(){
+  if(!me||me.role!=='dir')return;
+  const un=(S.alerts||[]).filter(a=>!a.read&&!shownA.has(a.id));
+  un.forEach(a=>shownA.add(a.id));
+  if(!un.length)return;
+  const a=un[un.length-1];
+  const msg=un.length>1&&firstA?`Мало товаров: ${un.length}. Нажмите на колокольчик`:`${a.zero?'Закончился':'Мало'}: ${a.n}, осталось ${qu(a.q,a.u)}`;
+  firstA=false;
+  setTimeout(()=>toast(msg),300);
+  try{navigator.vibrate&&navigator.vibrate([120,60,120])}catch(e){}
+  try{if(window.Notification&&Notification.permission==='granted')new Notification('FOXidrinks: '+(a.zero?'закончился товар':'мало товара'),{body:`${a.n}: осталось ${qu(a.q,a.u)} (минимум ${num(a.min)})`,icon:'img/fox.jpg'})}catch(e){}
+}
+function login(){me=S.users.find(u=>u.id===LS.get('foxy_me'))||null;if(me&&view==='take'&&me.role==='dir')view='stock'}
+login();
 
-let S = load('stats') || {};
-let P = Object.assign({mode:'quiz', sec:'all', shQ:false, shO:false, examN:30, theme:null}, load('pref') || {});
-let queue = [], pos = 0, answered = false, perm = [0,1,2,3,4], sess = {ok:0, bad:0}, onlyWrong = false, search = '', resetArmed = false;
-let exam = null; // {items:[n], perms:{n:perm}, picks:{n:i}, pos, done}
-
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const inSec = q => P.sec === 'all' || q[1] === P.sec;
-const status = n => S[n] ? (S[n].last ? 'ok' : 'no') : '';
-const grade = pct => GRADES.find(g => pct >= g[0]);
-const wrongCount = () => Q.filter(inSec).filter(q => status(q[0]) === 'no').length;
-
-function applyTheme(){ if (P.theme) document.documentElement.dataset.theme = P.theme; else delete document.documentElement.dataset.theme; }
-function isDark(){ return P.theme ? P.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; }
-
-function record(n, correct){
-  const rec = S[n] || {r:0, w:0};
-  if (correct) rec.r++; else rec.w++;
-  rec.last = correct; S[n] = rec; save('stats', S);
-}
-
-/* ---------- training ---------- */
-function buildQueue(){
-  let items = Q.filter(inSec);
-  if (onlyWrong) items = items.filter(q => status(q[0]) === 'no');
-  queue = (P.shQ ? shuffle(items) : items).map(q => q[0]);
-  pos = 0; answered = false; sess = {ok:0, bad:0};
-}
-
-function optsHtml(q, p){
-  return '<div class="opts">' + p.map((o, i) =>
-    '<button class="opt" data-i="' + i + '"><span class="l">' + LET[i] + '</span><span class="t">' + esc(q[4][o]) + '</span></button>').join('') + '</div>';
-}
-function qHead(q){ return '<p class="qtext">' + esc(q[2]) + '</p>' + (q[3] ? '<pre>' + esc(q[3]) + '</pre>' : ''); }
-
-function renderQuiz(){
-  const main = $('main');
-  if (!queue.length){
-    main.innerHTML = '<div class="card"><p class="empty">' + (onlyWrong ? 'Ошибок нет — все вопросы раздела отвечены верно.' : 'Нет вопросов.') + '</p></div>';
-    return;
-  }
-  if (pos >= queue.length) return renderQuizDone();
-  const q = byNum[queue[pos]];
-  perm = P.shO ? shuffle([0,1,2,3,4]) : [0,1,2,3,4];
-  answered = false;
-  main.innerHTML = '<div class="card">' +
-    '<div class="meta"><span>Сұрақ ' + (pos + 1) + ' / ' + queue.length + ' · №' + q[0] + ' · ОН ' + q[1] + '</span>' +
-    '<span class="tally">верно <b>' + sess.ok + '</b> · ошибок <i>' + sess.bad + '</i></span></div>' +
-    '<div class="prog"><span style="width:' + (pos / queue.length * 100) + '%"></span></div>' +
-    qHead(q) + optsHtml(q, perm) + '<div id="fb"></div>' +
-    '<div class="nav"><button class="btn primary" id="nextBtn">Пропустить</button>' +
-    '<span class="hint"><kbd>A</kbd>–<kbd>E</kbd> или <kbd>1</kbd>–<kbd>5</kbd> — ответ, <kbd>Enter</kbd> — дальше</span></div></div>';
-}
-
-function answerQuiz(i){
-  if (answered || pos >= queue.length) return;
-  answered = true;
-  const q = byNum[queue[pos]];
-  const correct = perm[i] === q[5];
-  if (correct) sess.ok++; else sess.bad++;
-  record(q[0], correct);
-  document.querySelectorAll('.opt').forEach((b, j) => {
-    b.disabled = true;
-    if (perm[j] === q[5]) b.classList.add('good');
-    else if (j === i) b.classList.add('bad');
-    else b.classList.add('dim');
-  });
-  $('fb').innerHTML = '<div class="fb ' + (correct ? 'ok' : 'no') + '">' +
-    (correct ? 'Дұрыс! Верно.' : 'Қате. Правильный ответ — ' + LET[perm.indexOf(q[5])] + (P.shO ? ' (в билете ' + LET[q[5]] + ')' : '')) + '</div>';
-  const nb = $('nextBtn'); nb.textContent = pos + 1 < queue.length ? 'Дальше →' : 'Итоги →'; nb.focus({preventScroll:true});
-  renderMap(); renderBar();
-}
-
-function renderQuizDone(){
-  const total = sess.ok + sess.bad;
-  const pct = total ? Math.round(sess.ok / total * 100) : 0;
-  const g = grade(pct), wN = wrongCount();
-  $('main').innerHTML = '<div class="card result">' +
-    '<div class="score">' + pct + '%</div>' + (total ? '<div class="grade">' + g[1] + ' · ' + g[2] + '</div>' : '') +
-    '<p>Верно ' + sess.ok + ' из ' + total + (queue.length - total ? ', пропущено ' + (queue.length - total) : '') + '</p>' +
-    '<div class="nav">' + (wN ? '<button class="btn primary" id="redoWrong">Повторить ошибки (' + wN + ')</button>' : '') +
-    '<button class="btn" id="redoAll">Пройти заново</button></div></div>';
-  if ($('redoWrong')) $('redoWrong').onclick = () => { onlyWrong = true; start(); };
-  $('redoAll').onclick = () => { onlyWrong = false; start(); };
-}
-
-/* ---------- exam ---------- */
-function renderExamSetup(){
-  const pool = Q.filter(inSec).length;
-  const opts = [10, 20, 30, 50, pool].filter((v, i, a) => v <= pool && a.indexOf(v) === i);
-  if (!opts.includes(P.examN)) P.examN = Math.min(30, pool);
-  $('main').innerHTML = '<div class="card">' +
-    '<p class="lead">Случайные вопросы из раздела <b>' + (P.sec === 'all' ? 'все ОН' : 'ОН ' + P.sec) + '</b>, варианты перемешаны. ' +
-    'Правильные ответы показываются только в конце, оценка — по шкале колледжа (A … F).</p>' +
-    '<div class="exam-set"><label>Количество вопросов:</label><div class="seg" role="group" aria-label="Количество вопросов">' +
-    opts.map(n => '<button data-examn="' + n + '" aria-pressed="' + (n === P.examN) + '">' + (n === pool && pool > 50 ? 'все ' + n : n) + '</button>').join('') +
-    '</div><span class="spacer"></span><button class="btn primary" id="examGo">Начать экзамен</button></div></div>';
-}
-function startExam(){
-  const items = shuffle(Q.filter(inSec).map(q => q[0])).slice(0, P.examN);
-  exam = {items, perms:{}, picks:{}, pos:0, done:false};
-  items.forEach(n => exam.perms[n] = shuffle([0,1,2,3,4]));
-  renderExam();
-}
-function renderExam(){
-  if (!exam) return renderExamSetup();
-  if (exam.done) return renderExamDone();
-  const n = exam.items[exam.pos], q = byNum[n], p = exam.perms[n], pick = exam.picks[n];
-  const answeredN = Object.keys(exam.picks).length;
-  $('main').innerHTML = '<div class="card">' +
-    '<div class="meta"><span>Экзамен · сұрақ ' + (exam.pos + 1) + ' / ' + exam.items.length + '</span><span>отвечено ' + answeredN + '</span></div>' +
-    '<div class="prog"><span style="width:' + (answeredN / exam.items.length * 100) + '%"></span></div>' +
-    qHead(q) + optsHtml(q, p) +
-    '<div class="nav"><button class="btn" id="exPrev"' + (exam.pos ? '' : ' disabled') + '>← Назад</button>' +
-    (exam.pos + 1 < exam.items.length ? '<button class="btn primary" id="exNext">Дальше →</button>' : '') +
-    '<span class="spacer"></span><button class="btn' + (answeredN === exam.items.length ? ' primary' : '') + '" id="exFinish">Завершить</button></div></div>';
-  if (pick != null) document.querySelectorAll('.opt')[pick].classList.add('pick');
-}
-function answerExam(i){
-  const n = exam.items[exam.pos]; exam.picks[n] = i;
-  if (exam.pos + 1 < exam.items.length) { exam.pos++; }
-  renderExam();
-}
-function finishExam(){
-  const left = exam.items.length - Object.keys(exam.picks).length;
-  if (left && !confirm('Без ответа осталось ' + left + '. Завершить экзамен?')) return;
-  exam.done = true;
-  exam.items.forEach(n => { if (exam.picks[n] != null) record(n, exam.perms[n][exam.picks[n]] === byNum[n][5]); });
-  renderMap(); renderBar(); renderExam();
-  window.scrollTo({top: 0});
-}
-function renderExamDone(){
-  let ok = 0; const wrong = [];
-  exam.items.forEach(n => { const c = exam.picks[n] != null && exam.perms[n][exam.picks[n]] === byNum[n][5]; if (c) ok++; else wrong.push(n); });
-  const pct = Math.round(ok / exam.items.length * 100), g = grade(pct);
-  $('main').innerHTML = '<div class="card result">' +
-    '<div class="score">' + pct + '%</div><div class="grade">' + g[1] + ' · ' + g[2] + '</div>' +
-    '<p>Верно ' + ok + ' из ' + exam.items.length + '</p>' +
-    '<div class="nav"><button class="btn primary" id="examAgain">Новый экзамен</button><button class="btn" id="examSetup">Настройки</button></div>' +
-    (wrong.length ? '<div class="review"><b>Разбор ошибок (' + wrong.length + ')</b>' + wrong.map(n => {
-      const mine = exam.picks[n] != null ? exam.perms[n][exam.picks[n]] : -1;
-      return itemHtml(byNum[n], mine);
-    }).join('') + '</div>' : '') + '</div>';
-}
-
-/* ---------- list ---------- */
-function itemHtml(q, mine){
-  const st = status(q[0]);
-  return '<article class="item"><div class="num">№' + q[0] + ' · ОН ' + q[1] +
-    (mine === undefined && st ? '<span class="badge ' + st + '">' + (st === 'ok' ? 'верно' : 'была ошибка') + '</span>' : '') +
-    (mine === -1 ? '<span class="badge no">без ответа</span>' : '') + '</div>' +
-    '<p class="q">' + esc(q[2]) + '</p>' + (q[3] ? '<pre>' + esc(q[3]) + '</pre>' : '') +
-    '<ol>' + q[4].map((o, i) => '<li class="' + (i === q[5] ? 'ans' : i === mine ? 'mine' : '') + '"><b>' + LET[i] + ')</b><span>' + esc(o) + '</span></li>').join('') + '</ol></article>';
-}
-function renderList(){
-  const s = search.trim().toLowerCase();
-  const items = Q.filter(inSec).filter(q => !s || String(q[0]) === s || (q[2] + ' ' + (q[3] || '') + ' ' + q[4].join(' ')).toLowerCase().includes(s));
-  if (!$('search')) {
-    $('main').innerHTML = '<input class="search" id="search" type="search" placeholder="Поиск по номеру или тексту (например: dotnet publish)"><div class="list" id="list"></div>';
-    $('search').value = search;
-    $('search').addEventListener('input', e => { search = e.target.value; renderList(); });
-  }
-  $('list').innerHTML = items.length ? items.map(q => itemHtml(q)).join('') : '<p class="empty">Ничего не найдено.</p>';
-}
-
-/* ---------- chrome ---------- */
-function renderBar(){
-  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === P.mode));
-  document.querySelectorAll('[data-sec]').forEach(b => b.setAttribute('aria-pressed', b.dataset.sec === P.sec));
-  $('quizbar').hidden = P.mode !== 'quiz';
-  $('shq').checked = P.shQ; $('sho').checked = P.shO;
-  const wN = wrongCount(), wb = $('wrongBtn');
-  wb.textContent = onlyWrong ? 'Показать все' : 'Только ошибки (' + wN + ')';
-  wb.disabled = !onlyWrong && wN === 0;
-  wb.classList.toggle('primary', onlyWrong);
-  $('mapBox').hidden = P.mode === 'exam' && exam && !exam.done;
-}
-function renderMap(){
-  let ok = 0, no = 0, none = 0;
-  const cur = P.mode === 'quiz' ? queue[pos] : null;
-  $('cells').innerHTML = SECS.filter(g => P.sec === 'all' || P.sec === g[0]).map(([sec, label]) =>
-    '<div class="grp"><div class="grp-label">' + label + '</div><div class="cells">' + Q.filter(q => q[1] === sec).map(q => {
-      const st = status(q[0]);
-      if (st === 'ok') ok++; else if (st === 'no') no++; else none++;
-      return '<button class="cell ' + st + (q[0] === cur ? ' cur' : '') + '" data-jump="' + q[0] + '" aria-label="Вопрос ' + q[0] + '">' + q[0] + '</button>';
-    }).join('') + '</div></div>').join('');
-  $('cOk').textContent = ok; $('cNo').textContent = no; $('cNone').textContent = none;
-  $('sumTxt').textContent = '✓ ' + ok + ' · ✗ ' + no + ' · осталось ' + none;
-}
+const CHEV='<svg class="chev" viewBox="0 0 9 14" aria-hidden="true"><path d="M1.5 1.5L7 7l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const MAG='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="color:var(--mute);flex:none" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
+const SI=(path,bg)=>`<span class="sico" style="${bg?'background:'+bg:''}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg></span>`;
+const P_GAL='<path d="M4 5h16v14H4z"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/>',P_CAM='<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',P_PLUS='<path d="M12 5v14M5 12h14"/>',P_BOX='<path d="M3 9l9-5 9 5v11H3z"/><path d="M8 20v-6h8v6"/>',P_DOC='<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h6M9 16h6"/>';
 function render(){
-  renderBar(); renderMap();
-  if (P.mode === 'quiz') renderQuiz(); else if (P.mode === 'exam') renderExam(); else renderList();
+  if(!me){app.innerHTML=loginView();return}
+  const dir=me.role==='dir';
+  const tabs=dir?[['stock','Склад','box'],['take','Расход','take'],['hist','История','clock'],['staff','Люди','ppl'],['me','Профиль','user']]:[['take','Расход','take'],['stock','Склад','box'],['hist','История','clock']];
+  const titles={take:tmode==='in'?'Приход':'Расход',stock:'Склад',hist:'История',prod:'Товары',staff:'Работники',me:'Профиль',order:'Заявка'};
+  if(view==='prod')view='stock';
+  if(view==='me'&&!dir)view='take';
+  const body={take:takeView,stock:stockView,hist:histView,prod:prodView,staff:staffView,me:meView,order:orderView}[view]();
+  const dt=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+  const unread=(S.alerts||[]).filter(a=>!a.read).length;
+  const bell=dir?`<button class="bell" data-a="alerts" aria-label="Уведомления${unread?': '+unread+' новых':''}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>${unread?`<span class="bn">${unread}</span>`:''}</button>`:'';
+  let left=`<small>${dt}</small>`,right=`<span style="display:flex;gap:8px;align-items:center">${bell}<button class="out" data-a="logout">Выйти</button></span>`;
+  if(view==='order')left=`<button class="tlink" data-a="nav" data-id="stock" style="padding-left:0">‹ Склад</button>`;
+  if(view==='prod')right=pmode?`<button class="tlink" data-a="pmode" style="font-weight:600">Готово</button>`:`<button class="tlink" data-a="pmode">Выбрать</button>`;
+  const n=Object.keys(cart).length;
+  const vk=view+tmode,anim=vk!==lastVK;lastVK=vk;
+  app.innerHTML=`<div class="shell"><nav class="nav"><div class="brand"><span class="lg"><img src="img/fox.jpg" alt=""></span><span><b>FOX<span>idrinks</span></b><small>склад</small></span></div><div class="tabs">${tabs.map(t=>`<button class="${view===t[0]||(view==='order'&&t[0]==='stock')?'on':''}" data-a="nav" data-id="${t[0]}">${ICON[t[2]]}<span>${t[1]}</span></button>`).join('')}</div><div class="who"><span class="av">${esc(me.name[0])}</span><span><b style="font-weight:600">${esc(me.name)}</b><small>${dir?'директор':'работник'}</small></span></div></nav>
+  <div class="body"><header class="hd"><div class="top">${left}${right}</div><h1>${titles[view]}</h1><img class="mascot" src="img/fox.jpg" alt=""></header>
+  <main class="mn${anim?' anim':''}">${body}</main></div></div>
+  ${view==='take'&&n?`<div class="bar"><button data-a="cart" ${tmode==='in'?'style="background:linear-gradient(135deg,#1E9E55,#34C759);box-shadow:0 8px 22px rgba(52,199,89,.35)"':''}>${tmode==='in'?'Добавить на склад':'Записать расход'} <em>· ${n} ${plural(n)}</em></button></div>`:''}
+  ${sheet?`<div class="ov" data-a="close"><div class="sh" role="dialog" aria-modal="true"><div class="hdl"></div>${sheetView()}</div></div>`:''}`;
+  if(view==='take')drawTiles();
+  alertsNotify();
 }
-function start(){ buildQueue(); save('pref', P); render(); }
-function setMode(m){
-  if (P.mode === 'exam' && m !== 'exam' && exam && !exam.done && Object.keys(exam.picks).length && !confirm('Прервать экзамен?')) return;
-  if (m !== 'exam' || (exam && exam.done)) exam = null;
-  P.mode = m; save('pref', P); $('main').innerHTML = '';
-  if (m === 'quiz' && (!queue.length || pos >= queue.length)) buildQueue();
+const plural=n=>n%10===1&&n%100!==11?'товар':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'товара':'товаров');
+
+function loginView(){return `<div class="login"><div class="bgp"></div>
+ <div class="hero"><img class="badge" src="img/logo.jpg" alt="Логотип FOXidrinks"><div class="wm">FOX<span>idrinks</span></div><div class="tagl">Балмұздақ, шәй &amp; кофе · склад для сотрудников</div></div>
+ <form id="lf"><div class="grp">
+  <label class="cell fld"><span>Логин</span><input id="lg" autocomplete="username" autocapitalize="none" placeholder="логин"></label>
+  <label class="cell fld"><span>Пароль</span><input id="lp" type="password" autocomplete="current-password" placeholder="обязательно"></label></div>
+ <div id="le" class="err" style="padding:0 16px"></div>
+ <button class="btn w">Войти</button>
+ <div class="gf" style="text-align:center">Входить нужно один раз: телефон вас запомнит.<br>Для пробы: директор admin / 1234, работник aizhan / 1111</div></form></div>`}
+
+function takeView(){return `<div class="seg">${[['out','Взял со склада'],['in','Привезли на склад']].map(m=>`<button class="${tmode===m[0]?'on':''}" data-a="tmode" data-id="${m[0]}">${m[1]}</button>`).join('')}</div>
+ ${tmode==='in'?'<div class="gf" style="padding-top:0;margin-top:-12px">Нажмите + у товара, который привезли, и укажите сколько. Остаток увеличится.</div>':''}
+ <div class="srch">${MAG}<input id="srch" placeholder="Поиск" value="${esc(q)}" aria-label="Поиск товара"></div>
+ <div><div class="grp ic">
+  <button class="cell" data-a="photo">${SI(P_CAM)}<span class="tx">${tmode==='in'?'Сфотографировать, что привезли':'Сфотографировать, что взял'}<small>Программа сама узнает товар</small></span>${CHEV}</button>
+  <button class="cell" data-a="photog">${SI(P_GAL,'#5856D6')}<span class="tx">Выбрать фото из галереи<small>Если фото уже есть в телефоне</small></span>${CHEV}</button>
+
+ </div></div>
+ <div><div class="gh"><span>ТОВАРЫ</span><span>${tmode==='in'?'нажмите, чтобы добавить':'нажмите, чтобы взять'}</span></div><div class="grp ic" id="tiles"></div></div>`}
+function drawTiles(){
+  const el=document.getElementById('tiles');if(!el)return;
+  const list=S.products.filter(p=>!p.hidden&&p.name.toLowerCase().includes(q.toLowerCase()));
+  el.innerHTML=list.map(p=>{const c=cart[p.id],none=tmode==='out'&&!(p.qty>0);return `<div class="cell" style="${none?'opacity:.5':''}"><button class="hit" data-a="tile" data-id="${p.id}" aria-label="${none?'Нет на складе: ':'Взять '}${esc(p.name)}">${dotH(p)}<span class="tx"><span>${esc(p.name)}</span><small style="color:${LVC[LV(p.qty)]};font-weight:${LV(p.qty)==='grn'?400:600}">${none?'Нет на складе':'Осталось '+qu(p.qty,p.unit)}</small></span></button>
+   ${c?`<div class="st"><button data-a="cq" data-d="-1" data-id="${p.id}" aria-label="Меньше">−</button><input inputmode="decimal" data-f="cq2" data-id="${p.id}" value="${c}" aria-label="Количество ${esc(p.name)}"><button data-a="cq" data-d="1" data-id="${p.id}" aria-label="Больше">+</button></div>`:(none?`<span class="plus" style="background:var(--fill);color:var(--mute);font-size:15px" aria-hidden="true">0</span>`:`<button class="plus" data-a="tile" data-id="${p.id}" aria-label="Добавить ${esc(p.name)}">+</button>`)}</div>`}).join('')||'<div class="cell mute">Ничего не найдено</div>';
+}
+function stockView(){
+  const low=S.products.filter(p=>LV(p.qty)==='red'),mid=S.products.filter(p=>LV(p.qty)==='yel'),okp=S.products.filter(p=>LV(p.qty)==='grn');const ord=S.products.filter(p=>p.qty<(p.min>0?p.min:4));
+  const dir=me.role==='dir';
+  const day=new Date();day.setHours(0,0,0,0);
+  const outs=S.history.filter(x=>x.type==='out'&&x.t>=+day).length;
+  const val=S.products.reduce((a,p)=>a+p.qty*p.price,0);
+  const row=p=>{const pc=Math.max(4,Math.min(100,p.qty/10*100));const c=LVC[LV(p.qty)];
+    const on=psel.has(p.id);
+    return `<button class="cell" data-a="${pmode?'psel':'prod'}" data-id="${p.id}" ${pmode?`aria-pressed="${on}"`:''} style="${p.hidden&&!pmode?'opacity:.55':''}">${pmode?`<span class="ck ${on?'on':''}">${on?CKI:''}</span>`:''}${dotH(p)}<span class="tx"><span>${esc(p.name)}</span><span class="trk"><i style="width:${pc}%;background:${c}"></i></span>${dir&&p.price?`<small>${tg(p.price)} / ${esc(p.unit)}</small>`:''}</span><span class="rt" style="color:${c};font-weight:600">${qu(p.qty,p.unit)}</span>${pmode?'':CHEV}</button>`};
+  const n=psel.size;
+  return `<div class="wg"><div><small>Товаров</small><b>${S.products.length}</b></div><div class="${low.length?'bad':''}"><small>Заканчивается</small><b>${low.length}</b></div><div><small>Расходов сегодня</small><b>${outs}</b></div>${dir?`<div><small>Склад стоит</small><b style="font-size:22px">${tg(val)}</b></div>`:''}</div>
+  ${dir&&ord.length?`<div><div class="grp ic"><button class="cell" data-a="nav" data-id="order">${SI(P_DOC)}<span class="tx">Заявка поставщику<small>${ord.length} ${plural(ord.length)} надо докупить</small></span>${CHEV}</button></div></div>`:''}
+  ${pmode?'':`<div><div class="grp ic"><button class="cell" data-a="prod" data-id="">${SI(P_PLUS,'#34C759')}<span class="tx">Новый товар<small>Вписать название и количество</small></span>${CHEV}</button><button class="cell" data-a="photonew">${SI(P_CAM,'#8E8E93')}<span class="tx">Новый товар по фото<small>Сфотографировать камерой</small></span>${CHEV}</button><button class="cell" data-a="photonewg">${SI(P_GAL,'#5856D6')}<span class="tx">Новый товар из галереи<small>Выбрать готовое фото</small></span>${CHEV}</button></div></div>`}
+  <div class="row" style="padding:0 4px;margin-bottom:-14px"><span class="mute" style="font-size:13px">${pmode?'Отметьте товары, которые нужно удалить':'Нажмите на товар, чтобы изменить'}</span>${!pmode&&dir?`<button class="tlink" style="font-size:15px;min-height:36px;color:#107C41" data-a="xls" data-id="stock">Excel</button>`:''}${pmode?`<span style="display:flex;gap:4px"><button class="tlink" style="font-size:15px;min-height:36px" data-a="pall">${n===S.products.length?'Снять все':'Все'}</button><button class="tlink" style="font-size:15px;font-weight:600;min-height:36px" data-a="pmode">Готово</button></span>`:`<button class="tlink" style="font-size:15px;min-height:36px" data-a="pmode">Выбрать</button>`}</div>
+  ${low.length?`<div><div class="gh"><span style="color:var(--red)">● ЗАКАНЧИВАЕТСЯ · меньше 4</span></div><div class="grp ic">${low.map(row).join('')}</div></div>`:''}
+  ${mid.length?`<div><div class="gh"><span style="color:#B57D00">● МАЛО · от 4 до 6</span></div><div class="grp ic">${mid.map(row).join('')}</div></div>`:''}
+  ${okp.length?`<div><div class="gh"><span style="color:var(--ok)">● ХВАТАЕТ · 7 и больше</span></div><div class="grp ic">${okp.map(row).join('')}</div></div>`:''}
+  ${S.products.length?'':'<div class="grp"><div class="cell mute">Нет товаров</div></div>'}
+  ${pmode&&n?`<div class="bar"><button class="dl" data-a="pdelm">${pconf?`Точно удалить ${n}? Нажмите ещё раз`:`Удалить ${n} ${plural(n)}`}</button></div>`:''}`;
+}
+const CKI='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+function histView(){
+  const day=new Date();day.setHours(0,0,0,0);
+  let h=S.history.slice().reverse();
+  if(hf==='today')h=h.filter(x=>x.t>=+day);
+  if(me.role!=='dir')h=h.filter(x=>x.uid===me.id);
+  const lab=x=>x.type==='in'?'<span style="color:var(--ok)">Приход</span>':x.type==='new'?'<span style="color:#007AFF">Новый товар</span>':x.type==='del'?'<span style="color:var(--red)">Удалил товар</span>':'<span style="color:var(--or2)">Взял</span>';
+  return `<div class="seg">${[['today','Сегодня'],['all','Всё время']].map(f=>`<button class="${hf===f[0]?'on':''}" data-a="hf" data-id="${f[0]}">${f[1]}</button>`).join('')}</div>
+  <div class="grp">${h.map(x=>`<div class="cell" style="align-items:flex-start;padding-top:12px;padding-bottom:12px"><span class="av">${esc(x.name[0])}</span><span class="tx"><span class="row"><b style="font-weight:600">${esc(x.name)}</b><small>${when(x.t)}</small></span>
+   <span style="font-size:15px">${lab(x)}: ${x.items.map(i=>esc(i.n)+' '+qu(i.q,i.u)).join(', ')}</span>
+   ${x.how?`<small>${esc(x.how)}</small>`:''}${canUndo(x)?`<button class="undo" data-a="undo" data-id="${x.id}">Отменить запись</button>`:''}</span></div>`).join('')||'<div class="cell mute">Пока записей нет</div>'}</div>`;
+}
+function orderItems(){
+  const ids=[...new Set([...S.products.filter(p=>p.qty<(p.min>0?p.min:4)).map(p=>p.id),...oextra])].filter(P);
+  return ids.map(id=>{const p=P(id);let need=Math.max(0,(p.min>0?p.min*2:10)-p.qty);need=p.unit==='шт'?Math.ceil(need):Math.ceil(need*2)/2;
+   const qq=oq[id]??need,pp=op[id]??p.price;return {p,q:qq,pr:pp,sum:qq*pp}});
+}
+function orderView(){
+  const it=orderItems(),tot=it.reduce((a,b)=>a+b.sum,0);
+  const others=S.products.filter(p=>!it.some(x=>x.p.id===p.id));
+  return `<div><div class="grp"><label class="cell fld"><span>Поставщик</span><input id="sup" value="${esc(S.supplier)}" placeholder="название фирмы"></label></div></div>
+  <div><div class="gh"><span>ЧТО ЗАКАЗАТЬ</span></div><div class="card" style="padding:6px 14px"><table><thead><tr><th style="width:34%">Товар</th><th style="width:20%;text-align:right">Кол-во</th><th style="width:22%;text-align:right">Цена ₸</th><th style="width:24%;text-align:right">Сумма</th></tr></thead><tbody>
+  ${it.map(x=>`<tr><th scope="row" style="font-weight:500">${esc(x.p.name)}<div class="mute" style="font-size:13px;font-weight:400">ост. ${qu(x.p.qty,x.p.unit)}</div></th>
+   <td><input inputmode="decimal" data-f="oq" data-id="${x.p.id}" value="${x.q}" aria-label="Количество ${esc(x.p.name)}"></td>
+   <td><input inputmode="numeric" data-f="op" data-id="${x.p.id}" value="${x.pr}" aria-label="Цена ${esc(x.p.name)}"></td>
+   <td style="text-align:right;font-weight:600" id="s_${x.p.id}">${tg(x.sum)}</td></tr>`).join('')}
+  </tbody><tfoot><tr class="tot"><th scope="row">Итого</th><td></td><td></td><td style="text-align:right;color:var(--or2)" id="otot">${tg(tot)}</td></tr></tfoot></table></div>
+  <div class="gf">Всё, что ниже минимума, уже в списке. Количество и цену можно менять.</div></div>
+  ${others.length?`<div class="grp"><label class="cell fld"><span>Добавить</span><select id="oadd" aria-label="Добавить товар"><option value="">выбрать товар</option>${others.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select></label><button class="cell act" data-a="oadd">+ Добавить в заявку</button></div>`:''}
+  ${it.some(x=>x.q>0)?'':'<div class="note">Заявка пустая: всего хватает. Добавьте товар, если нужно что-то заказать.</div>'}
+  <button class="btn w" data-a="xls" data-id="order" ${it.some(x=>x.q>0)?'':'hidden'} style="background:linear-gradient(135deg,#107C41,#21A366);box-shadow:0 8px 22px rgba(16,124,65,.3)">Скачать Excel</button>
+  <div class="row"><button class="btn2 w" data-a="ocopy">Скопировать</button><a class="btn w" id="owa" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent(orderText())}">WhatsApp</a></div>`;
+}
+let dlPr=null;
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=CRCT[(c^b[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function zip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+  for(const [name,str] of files){const nb=enc.encode(name),db=enc.encode(str),cr=crc32(db);
+    const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);lh.setUint32(14,cr,true);lh.setUint32(18,db.length,true);lh.setUint32(22,db.length,true);lh.setUint16(26,nb.length,true);
+    parts.push(new Uint8Array(lh.buffer),nb,db);
+    const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint32(16,cr,true);ch.setUint32(20,db.length,true);ch.setUint32(24,db.length,true);ch.setUint16(28,nb.length,true);ch.setUint32(42,off,true);
+    cd.push(new Uint8Array(ch.buffer),nb);off+=30+nb.length+db.length}
+  const cdl=cd.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cdl,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cd,new Uint8Array(e.buffer)])}
+const xe=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'');
+const colL=i=>String.fromCharCode(65+i);
+function makeXlsx(sheet,rows,widths){
+  // cell: value | {v,s,f}; styles 1 bold, 2 money, 3 bold money, 4 title, 5 head
+  const sd=rows.map((r,ri)=>`<row r="${ri+1}">`+r.map((c,ci)=>{if(c==null||c==='')return '';const o=typeof c==='object'?c:{v:c};const ref=colL(ci)+(ri+1),st=o.s?` s="${o.s}"`:'';
+    if(o.f)return `<c r="${ref}"${st}><f>${xe(o.f)}</f><v>${+o.v||0}</v></c>`;
+    return typeof o.v==='number'?`<c r="${ref}"${st}><v>${o.v}</v></c>`:`<c r="${ref}"${st} t="inlineStr"><is><t xml:space="preserve">${xe(o.v)}</t></is></c>`}).join('')+'</row>').join('');
+  const cols='<cols>'+widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')+'</cols>';
+  const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0 &quot;₸&quot;"/></numFmts><fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="15"/><color rgb="FFE8650F"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF07A1A"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFE9D6"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="6"><xf/><xf fontId="1" applyFont="1"/><xf numFmtId="164" applyNumberFormat="1"/><xf numFmtId="164" fontId="1" fillId="3" applyNumberFormat="1" applyFont="1" applyFill="1"/><xf fontId="2" applyFont="1"/><xf fontId="3" fillId="2" applyFont="1" applyFill="1"/></cellXfs></styleSheet>`;
+  return zip([
+   ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+   ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+   ['xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${xe(sheet)}" sheetId="1" r:id="rId1"/></sheets><calcPr fullCalcOnLoad="1"/></workbook>`],
+   ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+   ['xl/styles.xml',styles],
+   ['xl/worksheets/sheet1.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${cols}<sheetData>${sd}</sheetData></worksheet>`]])}
+async function exportXls(kind){
+  const dl=dlPr?await dlPr:null;
+  const ds=new Date().toLocaleDateString('ru-RU');let rows,name,widths,sheet;
+  const H=v=>({v,s:5});
+  if(kind==='order'){
+    const it=orderItems().filter(x=>x.q>0),tot=it.reduce((a,x)=>a+x.sum,0);
+    if(!it.length){toast('Заявка пустая, выгружать нечего');return}
+    const sup=(S.supplier||'').trim();
+    rows=[[{v:'Заявка FOXidrinks',s:4}],['Дата',ds]];
+    if(sup)rows.push(['Поставщик',sup]);
+    rows.push([{v:'ИТОГО К ОПЛАТЕ',s:1},null,null,null,null,{v:tot,s:3}],[],[H('№'),H('Товар'),H('Количество'),H('Ед.'),H('Цена'),H('Сумма')]);
+    const h=rows.length;
+    it.forEach((x,i)=>{const r=h+1+i;rows.push([i+1,x.p.name,+x.q,x.p.unit,{v:+x.pr,s:2},{v:x.sum,s:2,f:`C${r}*E${r}`}])});
+    const last=h+it.length;rows.push([null,{v:'Итого',s:1},{v:it.reduce((a,x)=>a+(+x.q),0),s:1,f:`SUM(C${h+1}:C${last})`},null,null,{v:tot,s:3,f:`SUM(F${h+1}:F${last})`}]);
+    widths=[5,36,11,6,11,14];name=`Заявка FOXidrinks ${ds}.xlsx`;sheet='Заявка';
+  }else{
+    const ps=S.products,tot=ps.reduce((a,p)=>a+p.qty*(p.price||0),0),h=5;
+    rows=[[{v:'Остатки склада FOXidrinks',s:4}],['Дата',ds],[{v:'СКЛАД СТОИТ ВСЕГО',s:1},null,null,null,null,null,{v:tot,s:3}],[],
+      [H('№'),H('Товар'),H('Остаток'),H('Ед.'),H('Минимум'),H('Цена'),H('Стоимость'),H('Состояние')]];
+    ps.forEach((p,i)=>{const r=h+1+i;rows.push([i+1,p.name,+p.qty,p.unit,+(p.min>0?p.min:4),{v:+p.price||0,s:2},{v:p.qty*(p.price||0),s:2,f:`C${r}*F${r}`},LV(p.qty)==='red'?'Заканчивается':LV(p.qty)==='yel'?'Мало':'Хватает'])});
+    const last=h+ps.length;rows.push([null,{v:'Итого',s:1},null,null,null,null,{v:tot,s:3,f:`SUM(G${h+1}:G${last})`}]);
+    widths=[5,44,10,7,10,13,16,16];name=`Остатки FOXidrinks ${ds}.xlsx`;sheet='Остатки';
+  }
+  const blob=makeXlsx(sheet,rows,widths);
+  if(!dl){try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Excel скачан')}catch(e){toast('Не удалось скачать файл')}return}
+  try{await dl.save({filename:name,data:blob});toast('Excel сохранён')}catch(e){const c=e&&e.code;toast(c==='declined'?'Скачивание отменено':c==='host_unavailable'?'В этом приложении нельзя скачать. Откройте в браузере':c==='rate_limited'?'Подождите пару секунд и нажмите ещё раз':'Не удалось скачать файл')}
+}
+function orderText(){
+  const it=orderItems().filter(x=>x.q>0),tot=it.reduce((a,b)=>a+b.sum,0);
+  return `Заявка FOXidrinks, ${new Date().toLocaleDateString('ru-RU')}\n${S.supplier?'Поставщик: '+S.supplier+'\n':''}\n`+it.map((x,i)=>`${i+1}. ${x.p.name} — ${qu(x.q,x.p.unit)} × ${tg(x.pr)} = ${tg(x.sum)}`).join('\n')+`\n\nИтого: ${tg(tot)}`;
+}
+function prodView(){
+  const n=psel.size;
+  const CK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+  return `${pmode?`<div class="grp"><button class="cell act" data-a="pall">${n===S.products.length?'Снять выделение':'Выбрать все'}</button></div>`
+   :`<div class="grp ic"><button class="cell" data-a="prod" data-id="">${SI(P_PLUS)}<span class="tx">Новый товар</span>${CHEV}</button><button class="cell" data-a="photonew">${SI(P_CAM,'#8E8E93')}<span class="tx">Новый товар по фото</span>${CHEV}</button></div>`}
+ <div><div class="gh"><span>ВСЕ ТОВАРЫ · ${S.products.length}</span><span>цена за единицу</span></div><div class="grp ic">${S.products.map(p=>{const on=psel.has(p.id);return `<button class="cell" style="${p.hidden&&!pmode?'opacity:.5':''}" data-a="${pmode?'psel':'prod'}" data-id="${p.id}" ${pmode?`aria-pressed="${on}"`:''}>${pmode?`<span class="ck ${on?'on':''}">${on?CK:''}</span>`:''}${dotH(p)}<span class="tx"><span>${esc(p.name)}</span>${p.hidden?'<small>скрыт от работников</small>':''}</span><span class="rt">${tg(p.price)} / ${esc(p.unit)}</span>${pmode?'':CHEV}</button>`}).join('')}</div></div>
+ ${pmode&&n?`<div class="bar"><button class="dl" data-a="pdelm">${pconf?`Точно удалить ${n}? Нажмите ещё раз`:`Удалить ${n} ${plural(n)}`}</button></div>`:''}`}
+function meView(){
+  const list=S.products.filter(p=>p.name.toLowerCase().includes(mq.toLowerCase()));
+  const noPrice=S.products.filter(p=>!(p.price>0)).length;
+  return `<div class="grp"><div class="cell" style="padding-top:14px;padding-bottom:14px"><span class="av" style="width:56px;height:56px;font-size:22px">${esc(me.name[0])}</span><span class="tx"><b style="font-weight:600;font-size:19px">${esc(me.name)}</b><small>Директор · логин ${esc(me.login)}</small></span></div></div>
+ <div><div class="gh"><span>ЦЕНЫ ТОВАРОВ</span><span>${noPrice?`без цены: ${noPrice}`:'все цены указаны'}</span></div>
+ <div class="srch" style="margin-bottom:10px">${MAG}<input id="msrch" placeholder="Найти товар" value="${esc(mq)}" aria-label="Найти товар"></div>
+ <div class="grp ic" id="plist">${priceRows(list)}</div>
+ <div class="gf">Цена за одну единицу (шт, кг или л). Изменения сохраняются сразу. Цены видит только директор: они нужны для заявки поставщику и стоимости склада.</div></div>`}
+function priceRows(list){return list.map(p=>`<label class="cell">${dotH(p)}<span class="tx"><span>${esc(p.name)}</span><small>за 1 ${esc(p.unit)}</small></span><span style="display:flex;align-items:center;gap:6px;flex:none"><input data-f="pp" data-id="${p.id}" inputmode="numeric" value="${p.price>0?p.price:''}" placeholder="0" aria-label="Цена ${esc(p.name)}" style="width:96px;height:40px;border:0;border-radius:10px;background:var(--fill);text-align:right;padding:0 10px;font-size:17px;font-weight:600;color:var(--ink)${p.price>0?'':';box-shadow:inset 0 0 0 1.5px var(--or)'}"><span class="mute">₸</span></span></label>`).join('')||'<div class="cell mute">Ничего не найдено</div>'}
+function staffView(){return `<div><div class="gh"><span>НОВЫЙ РАБОТНИК</span></div><div class="grp">
+ <label class="cell fld"><span>Имя</span><input id="nn" placeholder="Ерлан"></label>
+ <label class="cell fld"><span>Логин</span><input id="nl" autocapitalize="none" placeholder="erlan"></label>
+ <label class="cell fld"><span>Пароль</span><input id="np" value="${genPass()}"></label>
+ <label class="cell"><span class="tx">Директор<small>Видит всё и меняет цены</small></span><input type="checkbox" class="sw" id="nd"></label>
+ <button class="cell act" data-a="addu" style="font-weight:600">Создать работника</button></div>
+ <div id="ne" class="err" style="padding:6px 16px 0"></div>
+ <div class="gf">Скажите работнику логин и пароль. Он войдёт один раз, и телефон его запомнит.</div></div>
+ <div><div class="gh"><span>ВСЕ РАБОТНИКИ</span></div><div class="grp ic">${S.users.map(u=>`<div class="cell"><span class="av">${esc(u.name[0])}</span><span class="tx"><span>${esc(u.name)}</span><small>${esc(u.login)}${u.role==='dir'?' · директор':''}</small></span>
+  <button class="tlink" style="font-size:15px" data-a="pass" data-id="${u.id}">Пароль</button>${u.id!==me.id?`<button class="tlink" style="font-size:15px;color:var(--red)" data-a="delu" data-id="${u.id}" aria-label="Удалить ${esc(u.name)}">Удалить</button>`:''}</div>`).join('')}</div></div>`}
+const okImg=u=>typeof u==='string'&&(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(u)||/^img\/p\/r\d\d\.webp$/.test(u));
+const dotH=(p,sz)=>`<span class="dot" style="${sz?`width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.44)}px;`:''}background:${okImg(p.img)&&p.img.startsWith('img/')?'#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)':esc(p.color)}">${okImg(p.img)?(p.img.startsWith('img/')?`<img src="${p.img}" alt="" style="width:100%;height:100%;object-fit:contain">`:`<img src="${p.img}" alt="" style="width:100%;height:100%;object-fit:cover">`):esc(p.name[0])}</span>`;
+const genPass=()=>'fox'+Math.floor(1000+Math.random()*9000);
+
+function sheetView(){
+  const t=sheet.t;
+  if(t==='cart'){return `<h2 style="font-size:22px">${tmode==='in'?'Что привезли':'Что вы взяли'}</h2>${Object.keys(cart).map(id=>{const p=P(id);return p?`<div class="row"><div><b style="font-weight:600">${esc(p.name)}</b><div class="mute">ост. ${qu(p.qty,p.unit)}</div></div><div class="st"><button data-a="cq" data-id="${id}" data-d="-1" aria-label="Меньше">−</button><input inputmode="decimal" data-f="cq" data-id="${id}" value="${cart[id]}" aria-label="Количество"><button data-a="cq" data-id="${id}" data-d="1" aria-label="Больше">+</button></div></div>`:''}).join('')}
+   <div class="mute">Единицы: ${[...new Set(Object.keys(cart).map(id=>P(id)?.unit).filter(Boolean))].join(', ')}</div>
+   <div class="row"><button class="btn2" data-a="clr">Очистить</button><button class="btn w" data-a="csave" ${tmode==='in'?'style="background:linear-gradient(135deg,#1E9E55,#34C759)"':''}>${tmode==='in'?'Добавить на склад':'Записать расход'}</button></div>`}
+  if(t==='in'){return `<h2 style="font-size:22px">Приход товара</h2><label class="lbl">Товар<select class="in" id="ip">${S.products.map(p=>`<option value="${p.id}" ${sheet.pre===p.id?'selected':''}>${esc(p.name)} (${esc(p.unit)})</option>`).join('')}</select></label>
+   <div class="row"><label class="lbl" style="flex:1">Сколько пришло<input class="in" id="iq" inputmode="decimal"></label><label class="lbl" style="flex:1">Цена за ед., ₸<input class="in" id="ipr" inputmode="numeric" placeholder="как раньше"></label></div>
+   <div id="ie" class="err"></div><button class="btn w" data-a="isave">Добавить на склад</button>`}
+  if(t==='prod'){const p=sheet.id?P(sheet.id):{name:sheet.preName||'',unit:sheet.unit||'шт',price:'',min:'',qty:sheet.preQty??0,hidden:false};const dir=me.role==='dir';const mt=sheet.match&&P(sheet.match);
+   return `<h2 style="font-size:22px">${sheet.id?'Изменить товар':'Новый товар'}</h2>
+   ${sheet.photo?`<div class="row" style="justify-content:flex-start;gap:14px"><img src="${sheet.photo}" alt="Фото товара" style="width:84px;height:84px;object-fit:cover;border-radius:18px;flex:none"><div>${sheet.label?`<div class="mute">С упаковки:</div><div class="lbtxt">«${esc(sheet.label)}»</div>`:'<div class="mute">Надписи не прочитались, впишите название сами</div>'}</div></div>`:''}
+   ${mt?`<div class="note" style="border:2px solid #E8A317">Похоже, такой товар уже есть: <b>${esc(mt.name)}</b> (ост. ${qu(mt.qty,mt.unit)}).${dir?` <button class="undo" style="color:var(--or2)" data-a="inof" data-id="${mt.id}">Это он: оформить приход</button>`:' Если это он, ничего добавлять не нужно.'}</div>`:''}
+   <label class="lbl">Название<input class="in" id="pn" value="${esc(p.name)}"></label>
+   <div class="lbl">Единица<div class="chips" id="pu">${Object.keys(STEP).map(u=>`<button class="chip ${p.unit===u?'on':''}" data-a="unit" data-id="${u}">${u}</button>`).join('')}</div></div>
+   <label class="lbl">Минимум (меньше — придёт уведомление)<input class="in" id="pm" inputmode="decimal" value="${p.min}"></label>
+   <label class="lbl">${sheet.id?'Сейчас на складе (для исправления)':'Сколько есть на складе'}<input class="in" id="pq" inputmode="decimal" value="${p.qty}"></label>
+   ${dir?`<label class="row" style="justify-content:flex-start;min-height:44px;font-size:15px"><input type="checkbox" id="ph2" style="width:22px;height:22px" ${p.hidden?'':'checked'}> Показывать работникам</label>`:'<div class="mute">Цену ставит директор в своём профиле.</div>'}
+   <div id="pe" class="err"></div><div class="row">${sheet.id?`<button class="del" data-a="pdel">Удалить</button>`:''}<button class="btn w" data-a="psave">Сохранить</button></div>`}
+  if(t==='alerts'){const al=(S.alerts||[]).slice().reverse();const canN=!!window.Notification&&Notification.permission!=='granted'&&Notification.permission!=='denied';
+   return `<h2 style="font-size:22px">Уведомления</h2><div class="mute" style="margin-top:-8px">Приходят, когда товар становится меньше минимума или заканчивается.</div>
+   ${canN?`<button class="btn2 w" data-a="notif">Показывать уведомления на экране телефона</button>`:''}
+   <div class="grp">${al.map(a=>`<div class="cell" style="align-items:flex-start;padding-top:12px;padding-bottom:12px"><span class="sico" style="background:${a.zero?'#E5484D':'linear-gradient(135deg,#F07A1A,#F2A71B)'}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><path d="M12 8v5M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg></span><span class="tx"><span><b style="font-weight:600">${esc(a.n)}</b>: ${a.zero?'закончился':'осталось '+num(a.q)+' '+esc(a.u)}</span><small>Минимум ${qu(a.min,a.u)} · ${when(a.t)}${a.by?' · взял(а) '+esc(a.by):''}</small></span>${a.read?'':'<span class="bn" style="position:static">новое</span>'}</div>`).join('')||'<div class="cell mute">Пока уведомлений нет</div>'}</div>
+   ${al.length?`<div class="row"><button class="btn2" data-a="aclr">Очистить</button><button class="btn w" data-a="nav" data-id="order">Сделать заявку</button></div>`:''}`}
+  if(t==='pass'){const u=S.users.find(x=>x.id===sheet.id);return `<h2 style="font-size:22px">Пароль: ${esc(u.name)}</h2><label class="lbl">Новый пароль<input class="in" id="pp" value="${genPass()}"></label><button class="btn w" data-a="psv">Сохранить</button>`}
+  if(t==='photo'){
+   if(sheet.wait)return `<h2 style="font-size:22px">Распознаю…</h2>${sheet.img?`<img class="ph" src="${sheet.img}" alt="Ваше фото">`:''}<div class="row" style="justify-content:flex-start"><div class="spin"></div><span>Смотрю, что на фото</span></div>`;
+   if(sheet.err)return `<h2 style="font-size:22px">Не получилось</h2>${sheet.img?`<img class="ph" src="${sheet.img}" alt="Ваше фото">`:''}<div>${esc(sheet.err)}</div><div class="mute" style="font-size:12px">Код для разработчика: ${esc(sheet.dbg||'')}</div><div class="row"><button class="btn2" data-a="photo">Ещё раз</button><button class="btn w" data-a="close2">Выбрать плиткой</button></div>`;
+   return `<h2 style="font-size:22px">Что на фото</h2>${sheet.img?`<img class="ph" src="${sheet.img}" alt="Ваше фото">`:''}
+   ${phRes.length?phRes.map((r,i)=>{const p=P(r.id);return `<div class="row"><div><b style="font-weight:600">${esc(p.name)}</b><div class="mute" style="color:${r.sure?'var(--ok)':'#B07A00'}">${r.sure?'Узнал точно':'Похоже. Проверьте'}</div>${r.label?`<div class="lbtxt">«${esc(r.label)}»</div>`:''}</div><div class="st"><button data-a="pq" data-id="${i}" data-d="-1" aria-label="Меньше">−</button><input inputmode="decimal" data-f="pq" data-id="${i}" value="${r.q}" aria-label="Количество"><button data-a="pq" data-id="${i}" data-d="1" aria-label="Больше">+</button></div></div>`}).join(''):'<div>Не нашёл товаров со склада. Попробуйте ещё раз или выберите плиткой.</div>'}
+   ${(sheet.other||[]).length?`<div class="card" style="padding:14px 16px"><b style="font-weight:600">Нет в списке склада:</b>${sheet.other.map(o=>`<div style="margin-top:8px"><b style="font-weight:600">${esc(o.name)}</b>${o.label?`<div class="lbtxt">«${esc(o.label)}»</div>`:''}${me.role==='dir'?`<button class="undo" style="color:var(--or2)" data-a="newfrom" data-id="${esc(o.name)}">+ Добавить как новый товар</button>`:''}</div>`).join('')}</div>`:''}
+   ${sheet.text?`<details class="card" style="padding:14px 16px"><summary style="font-weight:600;cursor:pointer;min-height:28px">Что написано на упаковке</summary><div style="white-space:pre-line;font-size:14px;margin-top:8px">${esc(sheet.text)}</div></details>`:''}
+   <div class="row"><button class="btn2" data-a="photo">Переснять</button>${phRes.length?`<button class="btn w" data-a="phok">Добавить</button>`:''}</div>`}
+  return '';
+}
+
+function act(a,id,el){
+  if(a==='nav'){view=id;pmode=false;psel=new Set();pconf=false;sheet=null;render();scrollTo(0,0);return}
+  if(a==='logout'){LS.set('foxy_me',null);me=null;cart={};render();return}
+  if(a==='tile'){const p=P(id);if(tmode==='out'){if(!(p.qty>0)){toast('Нет на складе: '+p.name);return}if((cart[id]||0)>=p.qty){toast('Больше нет: осталось '+num(p.qty)+' '+p.unit);return}cart[id]=Math.min(p.qty,+(((cart[id]||0)+STEP[p.unit]).toFixed(2)));if(!how)how='плиткой';render();return}cart[id]=+(((cart[id]||0)+STEP[p.unit]).toFixed(2));if(!how)how='плиткой';render();return}
+  if(a==='cart'){sheet={t:'cart'};render();return}
+  if(a==='close'){if(el.classList.contains('ov')){sheet=null;render()}return}
+  if(a==='close2'){sheet=null;render();return}
+  if(a==='cq'){const p=P(id);if(tmode==='out'&&+el.dataset.d>0&&(cart[id]||0)>=p.qty){toast('Больше нет: осталось '+num(p.qty)+' '+p.unit);return}cart[id]=Math.max(0,+((cart[id]||0)+STEP[p.unit]*(+el.dataset.d)).toFixed(2));if(tmode==='out')cart[id]=Math.min(cart[id],p.qty);if(!cart[id])delete cart[id];if(!Object.keys(cart).length)sheet=null;if(!cart[id]&&!Object.keys(cart).length)how='';render();return}
+  if(a==='clr'){cart={};how='';sheet=null;render();return}
+  if(a==='csave'){const inn=tmode==='in';if(!inn){const bad=Object.keys(cart).map(P).filter(p=>p&&cart[p.id]>p.qty);if(bad.length){const p=bad[0];toast(p.qty>0?`${p.name}: на складе только ${num(p.qty)} ${p.unit}`:`Нет на складе: ${p.name}`);return}}const items=Object.keys(cart).filter(k=>P(k)&&cart[k]>0).map(k=>{const p=P(k);const was=p.qty;p.qty=+(inn?p.qty+cart[k]:Math.max(0,p.qty-cart[k])).toFixed(2);if(!inn)lowCheck(p,was);return {pid:p.id,n:p.name,q:cart[k],u:p.unit}});
+    if(items.length){const hid=uid();S.history.push({id:hid,t:Date.now(),uid:me.id,name:me.name,type:inn?'in':'out',items,how});save();toast(inn?'Добавлено на склад ✓':'Записано ✓',hid)}
+    cart={};how='';sheet=null;render();return}
+  if(a==='gin'){tmode='in';cart={};view='take';render();scrollTo(0,0);return}
+  if(a==='tmode'){if(tmode!==id){tmode=id;cart={};how=''}render();return}
+  if(a==='hf'){hf=id;render();return}
+  if(a==='alerts'){sheet={t:'alerts'};render();(S.alerts||[]).forEach(x=>x.read=true);save();return}
+  if(a==='aclr'){S.alerts=[];save();sheet=null;render();return}
+  if(a==='notif'){try{Notification.requestPermission().then(r=>{toast(r==='granted'?'Уведомления включены':'Телефон не разрешил уведомления');render()})}catch(e){toast('Этот телефон не даёт включить уведомления')}return}
+  if(a==='newfrom'){sheet={t:'prod',id:'',unit:'шт',preName:id};render();return}
+  if(a==='undo'){if(el.classList.contains('undo')&&!el.dataset.sure){el.dataset.sure=1;el.textContent='Точно отменить?';return}undo(id);return}
+  if(a==='in'){sheet={t:'in'};render();return}
+  if(a==='isave'){const p=P(document.getElementById('ip').value),qq=parseFloat(document.getElementById('iq').value.replace(',','.')),pr=parseFloat(document.getElementById('ipr').value.replace(/\s/g,''));
+    if(!(qq>0)){document.getElementById('ie').textContent='Введите, сколько пришло';return}
+    p.qty=+(p.qty+qq).toFixed(2);if(pr>0)p.price=pr;S.history.push({id:uid(),t:Date.now(),uid:me.id,name:me.name,type:'in',items:[{pid:p.id,n:p.name,q:qq,u:p.unit}],how:''});save();sheet=null;toast('Добавлено на склад ✓',S.history[S.history.length-1].id);render();return}
+  if(a==='pmode'){pmode=!pmode;psel=new Set();pconf=false;render();return}
+  if(a==='psel'){psel.has(id)?psel.delete(id):psel.add(id);pconf=false;render();return}
+  if(a==='pall'){psel=psel.size===S.products.length?new Set():new Set(S.products.map(p=>p.id));pconf=false;render();return}
+  if(a==='pdelm'){if(!pconf){pconf=true;render();return}const k=psel.size;const hid=delProds([...psel]);psel=new Set();pconf=false;pmode=false;toast('Удалено товаров: '+k,hid);render();return}
+  if(a==='prod'){sheet={t:'prod',id,unit:id?P(id).unit:'шт'};render();return}
+  if(a==='unit'){sheet.unit=id;document.querySelectorAll('#pu .chip').forEach(c=>c.classList.toggle('on',c.dataset.id===id));return}
+  if(a==='psave'){const n=document.getElementById('pn').value.trim();if(!n){document.getElementById('pe').textContent='Введите название';return}
+    const f=k=>parseFloat(document.getElementById(k).value.replace(/\s/g,'').replace(',','.'))||0;
+    let p=sheet.id?P(sheet.id):null;if(!p){p={id:uid(),color:COLORS[S.products.length%10]};S.products.push(p)}
+    const isNew=!sheet.id,h2=document.getElementById('ph2');
+    const was0=isNew?null:p.qty;Object.assign(p,{name:n,unit:sheet.unit,price:+p.price||0,min:f('pm'),qty:f('pq'),hidden:h2?!h2.checked:!!p.hidden});if(isNew&&okImg(sheet.img))p.img=sheet.img;if(was0!=null)lowCheck(p,was0);
+    let hid='';if(isNew){hid=uid();S.history.push({id:hid,t:Date.now(),uid:me.id,name:me.name,type:'new',items:[{pid:p.id,n:p.name,q:p.qty,u:p.unit}],how:sheet.photo?'по фото':''})}
+    save();sheet=null;toast(isNew?'Товар добавлен ✓':'Сохранено ✓',hid||undefined);render();return}
+  if(a==='pdel'){if(el.dataset.sure){const nm=P(sheet.id)?.name||'';const hid=delProds([sheet.id]);sheet=null;toast('Удалён: '+nm,hid);render()}else{el.dataset.sure=1;el.textContent='Точно удалить?'}return}
+  if(a==='addu'){const n=document.getElementById('nn').value.trim(),l=document.getElementById('nl').value.trim().toLowerCase(),pw=document.getElementById('np').value.trim(),er=document.getElementById('ne');
+    if(!n||!l||!pw){er.textContent='Заполните имя, логин и пароль';return}
+    if(S.users.some(u=>u.login===l)){er.textContent='Такой логин уже есть';return}
+    S.users.push({id:uid(),name:n,login:l,pass:pw,role:document.getElementById('nd').checked?'dir':'work'});save();toast(`Создан: ${l} / ${pw}`);render();return}
+  if(a==='delu'){if(el.dataset.sure){S.users=S.users.filter(u=>u.id!==id);save();render()}else{el.dataset.sure=1;el.textContent='Удалить?'}return}
+  if(a==='pass'){sheet={t:'pass',id};render();return}
+  if(a==='psv'){const v=document.getElementById('pp').value.trim();if(!v)return;S.users.find(u=>u.id===sheet.id).pass=v;save();toast('Новый пароль: '+v);sheet=null;render();return}
+  if(a==='oadd'){const v=document.getElementById('oadd').value;if(v){oextra.push(v);oq[v]=oq[v]??STEP[P(v).unit];render()}return}
+  if(a==='xls'){exportXls(id);return}
+  if(a==='ocopy'){navigator.clipboard.writeText(orderText()).then(()=>toast('Скопировано, вставьте в сообщение'),()=>toast('Не удалось скопировать'));return}
+  if(a==='inof'){sheet={t:'in',pre:id};render();return}
+  if(a==='photonew'||a==='photonewg'||a==='photo'||a==='photog'){phMode=a.startsWith('photonew')?'new':'take';const inp=document.getElementById(a.endsWith('g')?'phg':'ph');inp.value='';inp.click();return}
+  if(a==='pq'){const r=phRes[+id],p=P(r.id);r.q=Math.max(0,+(r.q+STEP[p.unit]*(+el.dataset.d)).toFixed(2));render();return}
+  if(a==='phok'){const skip=[];phRes.filter(r=>r.q>0).forEach(r=>{const p=P(r.id);let v=+((cart[r.id]||0)+r.q).toFixed(2);if(tmode==='out'){if(!(p.qty>0)){skip.push(p.name);return}v=Math.min(v,p.qty)}cart[r.id]=v});if(skip.length)toast('Нет на складе: '+skip.join(', '));if(!Object.keys(cart).length){sheet=null;render();return}how='по фото';sheet={t:'cart'};render();return}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(a==='close'&&e.target!==b)return;act(a,b.dataset.id,b)});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='srch'){q=t.value;drawTiles();return}
+  if(t.id==='msrch'){mq=t.value;const el=document.getElementById('plist');if(el)el.innerHTML=priceRows(S.products.filter(p=>p.name.toLowerCase().includes(mq.toLowerCase())));return}
+  if(t.dataset.f==='pp'){if(me&&me.role==='dir'){const p=P(t.dataset.id),v=parseFloat(t.value.replace(/\s/g,'').replace(',','.'));if(p){p.price=v>0?v:0;save()}}return}
+  if(t.id==='sup'){S.supplier=t.value;save();upd();return}
+  const f=t.dataset.f,id=t.dataset.id,v=parseFloat(t.value.replace(/\s/g,'').replace(',','.'));
+  if(f==='cq'||f==='cq2'){if(v>=0)cart[id]=v}
+  if(f==='pq'){if(v>=0)phRes[+id].q=v}
+  if(f==='oq'){oq[id]=v>=0?v:0;upd()}
+  if(f==='op'){op[id]=v>=0?v:0;upd()}
+});
+function upd(){const it=orderItems();it.forEach(x=>{const c=document.getElementById('s_'+x.p.id);if(c)c.textContent=tg(x.sum)});const o=document.getElementById('otot');if(o)o.textContent=tg(it.reduce((a,b)=>a+b.sum,0));const w=document.getElementById('owa');if(w)w.href='https://wa.me/?text='+encodeURIComponent(orderText())}
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='lf')return;e.preventDefault();
+  const l=document.getElementById('lg').value.trim().toLowerCase(),p=document.getElementById('lp').value;
+  const u=S.users.find(x=>x.login===l&&x.pass===p);
+  if(!u){document.getElementById('le').textContent='Неверный логин или пароль';return}
+  LS.set('foxy_me',u.id);me=u;view=u.role==='dir'?'stock':'take';render();
+});
+const onPhoto=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  let blob=null,img='',thumb='';const mode=phMode;phMode='take';
+  try{
+    const bm=await createImageBitmap(file);const s=Math.min(1,1024/Math.max(bm.width,bm.height));
+    const c=document.createElement('canvas');c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+    blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));
+    try{const t=document.createElement('canvas');t.width=t.height=96;const k=Math.max(96/bm.width,96/bm.height);t.getContext('2d').drawImage(bm,(96-bm.width*k)/2,(96-bm.height*k)/2,bm.width*k,bm.height*k);thumb=t.toDataURL('image/jpeg',.7)}catch(e2){}
+  }catch(err){}
+  if(!blob)blob=file;
+  try{img=URL.createObjectURL(blob)}catch(err){}
+  sheet={t:'photo',wait:true,img};render();
+  let step='подключение';
+  try{
+    const sm=sample||(samplePr?await Promise.race([samplePr,new Promise(r=>setTimeout(()=>r(null),15000))]):null);
+    if(!sm)throw {friendly:'Распознавание по фото не включилось в этом окне. Откройте программу на claude.ai в браузере (Chrome или Safari) и разрешите доступ, когда спросит.',code:'no_sample'};
+    step='проверка';
+    const lim=await sm.limits().catch(()=>null);
+    if(lim&&lim.images===false)throw {friendly:'Здесь нельзя отправлять фото на распознавание. Выберите товар плиткой.',code:'no_images'};
+    step='распознавание';
+    if(mode==='new'){
+      const all=S.products.map((p,i)=>`${i+1}. ${p.name} (${p.unit})`).join('\n');
+      const out=await sm(`Это фото нового товара для склада кафе (мороженое, милкшейки, коктейли). Внимательно прочитай все надписи на упаковке с любой стороны, на любом языке. Товары, которые уже есть на складе:\n${all}\n\nОтветь ТОЛЬКО JSON-объектом без пояснений: {"name": "короткое понятное название по-русски, например Сироп манго или Сливки 33%", "unit": одно из "шт","кг","л" (бутылки, банки и пачки считай в "шт"), "qty": сколько таких единиц видно на фото или null, "label": "что написано на упаковке коротко: марка, вкус, объём или вес, срок годности", "match": номер товара из списка, если это тот же товар, иначе null}`,{images:[blob],modelTier:'default'});
+      const tx=(out&&out.text)||'';const mm=tx.match(/\{[\s\S]*\}/);let r={};try{r=JSON.parse(mm?mm[0]:'{}')}catch(e3){try{r=JSON.parse((mm?mm[0]:'{}').replace(/[\r\n]+/g,' '))}catch(e4){r={}}}
+      const mt=r.match?S.products[(+r.match)-1]:null;
+      sheet={t:'prod',id:'',unit:STEP[r.unit]?r.unit:'шт',preName:String(r.name||''),preQty:+r.qty>0?+r.qty:'',label:String(r.label||''),match:mt?mt.id:'',img:okImg(thumb)?thumb:'',photo:img};
+      render();return;
+    }
+    const vis=S.products.filter(p=>!p.hidden);
+    const list=vis.map((p,i)=>`${i+1}. ${p.name} (единица: ${p.unit})`).join('\n');
+    const prompt=`На фото товары, которые работник кафе взял со склада. Список товаров склада:\n${list}\n\nСначала внимательно прочитай ВСЕ надписи на упаковках, с любой стороны (название, марка, вкус, объём или вес, состав, срок годности, производитель), на любом языке. По этим надписям и внешнему виду определи, какие товары из списка на фото. Ответь ТОЛЬКО JSON-объектом без пояснений, вида:
+{"items":[{"n": номер из списка, "q": количество в единице товара или null, "sure": true/false, "label": "что написано на этой упаковке, коротко по-русски: марка, вкус, объём, срок годности"}],
+ "other":[{"name": "товар, которого нет в списке", "label": "что на нём написано"}],
+ "text": "весь прочитанный текст с упаковок, построчно"}
+Объём или вес с упаковки используй для q, только если ясно, сколько взято. Если надписей не видно, text пустой.`;
+    const out=await sm(prompt,{images:[blob],modelTier:'default'});
+    const txt=(out&&out.text)||'';const m=txt.match(/\{[\s\S]*\}/);
+    let res={};try{res=JSON.parse(m?m[0]:'{}')}catch(err){try{res=JSON.parse((m?m[0]:'{}').replace(/[\r\n]+/g,' '))}catch(e2){res={}}}
+    phRes=(Array.isArray(res.items)?res.items:[]).map(r=>({p:vis[(+r.n)-1],q:+r.q>0?+r.q:null,sure:!!r.sure,label:String(r.label||'')})).filter(r=>r.p).map(r=>({id:r.p.id,q:r.q??STEP[r.p.unit]??1,sure:r.sure,label:r.label}));
+    sheet={t:'photo',img,text:String(res.text||''),other:(Array.isArray(res.other)?res.other:[]).map(o=>({name:String(o.name||''),label:String(o.label||'')})).filter(o=>o.name)};
+  }catch(err){
+    const code=err&&err.code||'';
+    const msg=err&&err.friendly||(code==='rate_limited'?'Слишком много фото подряд. Подождите минуту.':code==='not_granted'?'Доступ к распознаванию не разрешён. Нажмите «Переснять» и разрешите, когда спросит.':'Не удалось распознать фото.');
+    sheet={t:'photo',img,err:msg,dbg:`${step}: ${code||''} ${(err&&err.message)||''}`.trim()};
+  }
   render();
+};
+document.getElementById('ph').addEventListener('change',onPhoto);
+document.getElementById('phg').addEventListener('change',onPhoto);
+render();
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+(async()=>{
+  const cl=window.claude;if(!cl||!cl.use)return;
+  dlPr=cl.use('downloads').catch(()=>null);samplePr=cl.use('sample').then(s=>{sample=s;return s}).catch(()=>null);
+  const d=await cl.use('db').catch(()=>null);if(!d)return;
+  const ref=d.doc('app/state');
+  let done=false;const tm=setTimeout(()=>{done=true},10000);
+  try{
+    const snap=await ref.get();clearTimeout(tm);
+    if(snap.exists){S=mig(JSON.parse(JSON.stringify(snap.data())));LS.set('foxy_state',JSON.stringify(S));login();render()}
+    db=d;
+    if(catDirty){catDirty=false;save()}
+    if(!snap.exists&&snap.metadata&&snap.metadata.fromCache===false)save();
+    ref.onSnapshot(s=>{if(!s.exists)return;const a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='SELECT'))return;S=mig(JSON.parse(JSON.stringify(s.data())));LS.set('foxy_state',JSON.stringify(S));if(me)me=S.users.find(u=>u.id===me.id)||null;render()});
+  }catch(err){clearTimeout(tm)}
+})();
 }
-
-document.addEventListener('click', e => {
-  const t = e.target.closest('button'); if (!t) return;
-  if (t.dataset.mode) setMode(t.dataset.mode);
-  else if (t.dataset.sec) {
-    if (P.mode === 'exam' && exam && !exam.done && Object.keys(exam.picks).length && !confirm('Прервать экзамен?')) return;
-    P.sec = t.dataset.sec; onlyWrong = false; exam = null;
-    if (P.mode === 'quiz') start(); else { save('pref', P); if (P.mode === 'list') $('main').innerHTML = ''; render(); }
-  }
-  else if (t.dataset.i != null) { if (P.mode === 'quiz') answerQuiz(+t.dataset.i); else if (P.mode === 'exam') answerExam(+t.dataset.i); }
-  else if (t.dataset.examn) { P.examN = +t.dataset.examn; save('pref', P); renderExamSetup(); }
-  else if (t.id === 'examGo' || t.id === 'examAgain') startExam();
-  else if (t.id === 'examSetup') { exam = null; render(); }
-  else if (t.id === 'exPrev') { exam.pos--; renderExam(); }
-  else if (t.id === 'exNext') { exam.pos++; renderExam(); }
-  else if (t.id === 'exFinish') finishExam();
-  else if (t.id === 'nextBtn') { pos++; renderQuiz(); renderMap(); }
-  else if (t.id === 'wrongBtn') { onlyWrong = !onlyWrong; P.mode = 'quiz'; exam = null; $('main').innerHTML = ''; start(); }
-  else if (t.id === 'restartBtn') { onlyWrong = false; start(); }
-  else if (t.id === 'themeBtn') { P.theme = isDark() ? 'light' : 'dark'; save('pref', P); applyTheme(); }
-  else if (t.dataset.jump) {
-    const n = +t.dataset.jump;
-    if (P.mode === 'exam' && exam && !exam.done) return;
-    if (P.mode !== 'quiz') { P.mode = 'quiz'; exam = null; $('main').innerHTML = ''; }
-    if (!queue.includes(n)) { onlyWrong = false; buildQueue(); }
-    const at = queue.indexOf(n); queue.splice(at, 1);
-    pos = Math.min(pos, queue.length); queue.splice(pos, 0, n);
-    save('pref', P); render();
-    window.scrollTo({top: $('main').offsetTop - 12, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-  }
-  else if (t.id === 'resetBtn') {
-    if (!resetArmed) { resetArmed = true; t.textContent = 'Точно? Нажмите ещё раз'; setTimeout(() => { resetArmed = false; t.textContent = 'Сбросить прогресс'; }, 3000); }
-    else { resetArmed = false; t.textContent = 'Сбросить прогресс'; S = {}; save('stats', S); onlyWrong = false; start(); }
-  }
-});
-$('shq').addEventListener('change', e => { P.shQ = e.target.checked; start(); });
-$('sho').addEventListener('change', e => { P.shO = e.target.checked; save('pref', P); if (!answered) renderQuiz(); });
-
-document.addEventListener('keydown', e => {
-  if (P.mode === 'list' || e.target.matches('input, textarea') || e.ctrlKey || e.metaKey || e.altKey) return;
-  const k = e.key.toLowerCase();
-  const map = {a:0,b:1,c:2,d:3,e:4,'1':0,'2':1,'3':2,'4':3,'5':4,'ф':0,'и':1,'с':2,'в':3,'у':4};
-  if (P.mode === 'exam') {
-    if (!exam || exam.done) return;
-    if (k in map) { e.preventDefault(); answerExam(map[k]); }
-    else if (k === 'arrowright' && exam.pos + 1 < exam.items.length) { exam.pos++; renderExam(); }
-    else if (k === 'arrowleft' && exam.pos) { exam.pos--; renderExam(); }
-    return;
-  }
-  if (k in map && !answered) { e.preventDefault(); answerQuiz(map[k]); }
-  else if ((k === 'enter' || k === 'arrowright') && pos < queue.length && document.activeElement?.id !== 'nextBtn') { e.preventDefault(); pos++; renderQuiz(); renderMap(); }
-});
-
-applyTheme();
-try { if (matchMedia('(max-width: 600px)').matches) $('mapBox').open = false; } catch(e){}
-buildQueue(); render();
 </script>
 </body>
 </html>

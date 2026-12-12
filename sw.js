@@ -1,0 +1,5 @@
+const C='foxi-v1';const F=["./", "index.html", "manifest.json", "img/fox.jpg", "img/icon-192.png", "img/icon-512.png", "img/logo.jpg", "img/p/r01.webp", "img/p/r02.webp", "img/p/r03.webp", "img/p/r04.webp", "img/p/r05.webp", "img/p/r06.webp", "img/p/r07.webp", "img/p/r08.webp", "img/p/r09.webp", "img/p/r10.webp", "img/p/r11.webp", "img/p/r12.webp", "img/p/r13.webp", "img/p/r14.webp", "img/p/r15.webp", "img/p/r16.webp", "img/p/r17.webp", "img/p/r18.webp", "img/p/r19.webp", "img/p/r20.webp", "img/store.jpg"];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==location.origin)return;
+ e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('index.html'))))});
