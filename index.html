@@ -319,7 +319,7 @@ function loginView(){return `<div class="login"><div class="bgp"></div>
   <label class="cell fld"><span>Пароль</span><input id="lp" type="password" autocomplete="current-password" placeholder="обязательно"></label></div>
  <div id="le" class="err" style="padding:0 16px"></div>
  <button class="btn w">Войти</button>
- <div class="gf" style="text-align:center">Входить нужно один раз: телефон вас запомнит.<br>Для пробы: директор admin / 1234, работник aizhan / 1111</div></form></div>`}
+ <div class="gf" style="text-align:center">Входить нужно один раз: телефон вас запомнит.</div></form></div>`}
 
 function takeView(){return `<div class="seg">${[['out','Взял со склада'],['in','Привезли на склад']].map(m=>`<button class="${tmode===m[0]?'on':''}" data-a="tmode" data-id="${m[0]}">${m[1]}</button>`).join('')}</div>
  ${tmode==='in'?'<div class="gf" style="padding-top:0;margin-top:-12px">Нажмите + у товара, который привезли, и укажите сколько. Остаток увеличится.</div>':''}

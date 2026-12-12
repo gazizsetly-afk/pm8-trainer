@@ -4,4 +4,3 @@
 
 Открыть: https://gazizsetly-afk.github.io/pm8-trainer/
 
-Для пробы: директор admin / 1234, работник aizhan / 1111.
